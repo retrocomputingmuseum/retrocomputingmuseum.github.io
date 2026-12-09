@@ -1,0 +1,22 @@
+﻿Adafruit Fruit Jam
+Arduino Due
+Arduino Mega 2560
+Arduino UNO R3
+DOIT ESP12F DEVKIT V3
+DOIT ESP32 DevKit V1
+HamGeek MiSTer
+Lilygo TTgo VGA32
+M5Stack Cardputer
+MH-ET LIVE ESP32MiniKit
+Olimex DuinoMite-Mini
+Olimex ESP32-SBC-FabGL
+Olimex Neo6502
+Olimex RP2040pc
+Olimex RP2350pc
+PicoNES
+PJRC Teensy 4.1
+Raspberry Pi Pico 2
+Waveshare RP2040-PiZero
+Waveshare RP2350-PiZero
+WeAct Studio ESP32-S3-MINI
+Wemos D1 mini

@@ -1,0 +1,133 @@
+Acorn
+Amstrad
+Apogee
+Apple
+Applied Technology
+AT&T
+Atari
+Bally
+Bandai
+Bit Corporation
+Camputers
+Capcom
+Casio
+CAVE
+CCE
+Coleco
+Commodore
+Compaq
+Compukit
+Computer Research
+COMX
+Consul
+Cromemco
+Data East
+Data General
+DEC
+Dick Smith
+Didaktik
+Dragon Data
+EACA
+Electronika
+Elektor
+Emerson
+Entex Industries
+Epson
+Exidy
+Fairchild
+Frael
+Franklin
+Funtech
+Galaksija
+GCE
+Gihyo
+Gottlieb
+Grundy
+Heathkit
+Hitachi
+Homelab
+IBM
+IMSAI
+Intel
+Intelligent Software
+Interact
+Interton
+Investrónica
+Irem
+Jaleco
+Jupiter
+Kenbak
+Konami
+Magnavox
+Mato
+Matra
+Matra-Hachette
+Mattel Electronics
+MCM
+Memotech
+MGT
+Microdigital
+Mikroelektronika
+MITS
+Mitsubishi
+MOS
+Motorola
+Multitech
+Namco
+NEC
+NeXT
+Nichibutsu
+Nichiden
+Nintendo
+Olivetti
+Osborne
+Ohio Scientific
+Panasonic
+Philips
+Pravetz
+Processor Technology
+R2E
+Raizing
+RCA
+Robotron
+Rockwell
+Samsung
+Sanyo
+SCELBI
+Sega
+Sharp
+Silicon Graphics
+Sinclair
+SNK
+Sony
+Sord
+Specialist
+Spectravideo
+SWTPC
+Synertek
+Sun Electronics
+Sun Microsystems
+TAD
+Taito
+Talking Electronics
+Tandy
+Tangerine
+Tatung
+Tehkan
+Telercas
+Terminal
+Tesla
+Texas Instruments
+Thomson
+Toaplan
+Tomy
+Transistor Gijutsu
+Umtech
+Valadon Automation
+Vector
+Velebit
+Vtech
+Watara
+Williams
+Xerox
+ZPA

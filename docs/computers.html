@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minibots - Computers</title>
+  <meta name="description" content="Computers">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="index.html">Minibots</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="timeline.html">Timeline</a></li>
+          <li><a href="computers.html" aria-current="page">Computers</a></li>
+          <li><a href="video-game-consoles.html">Video Game Consoles</a></li>
+          <li><a href="arcades.html">Arcades</a></li>
+          <li><a href="platforms.html">Platforms</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark mode" hidden></button>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Retrocomputing Museum</p>
+    <h1>Computers</h1>
+    <p class="lead">They are part of the history of computing. Some were pioneers; others followed in their footsteps. During the 1970s and 1980s, they left their mark on more than one generation of enthusiasts and professionals, and their influence continues to this day.</p>
+
+    <div class="fichas" style="--page-accent: #1a73e8">
+      <div class="filter-container wide">
+        <div class="filter-row">
+          <span class="filter-label">Manufacturer</span>
+          <button class="filter-btn active" data-value="all" onclick="setManufacturer(this)">All manufacturers</button>
+          <button class="filter-btn" data-value="Acorn" onclick="setManufacturer(this)">Acorn</button>
+          <button class="filter-btn" data-value="Amstrad" onclick="setManufacturer(this)">Amstrad</button>
+          <button class="filter-btn" data-value="Apogee" onclick="setManufacturer(this)">Apogee</button>
+          <button class="filter-btn" data-value="Apple" onclick="setManufacturer(this)">Apple</button>
+          <button class="filter-btn" data-value="Atari" onclick="setManufacturer(this)">Atari</button>
+          <button class="filter-btn" data-value="Bandai" onclick="setManufacturer(this)">Bandai</button>
+          <button class="filter-btn" data-value="Camputers" onclick="setManufacturer(this)">Camputers</button>
+          <button class="filter-btn" data-value="Casio" onclick="setManufacturer(this)">Casio</button>
+          <button class="filter-btn" data-value="CCE" onclick="setManufacturer(this)">CCE</button>
+          <button class="filter-btn" data-value="Coleco" onclick="setManufacturer(this)">Coleco</button>
+          <button class="filter-btn" data-value="Commodore" onclick="setManufacturer(this)">Commodore</button>
+          <button class="filter-btn" data-value="Compaq" onclick="setManufacturer(this)">Compaq</button>
+          <button class="filter-btn" data-value="Compukit" onclick="setManufacturer(this)">Compukit</button>
+          <button class="filter-btn" data-value="Cromemco" onclick="setManufacturer(this)">Cromemco</button>
+          <button class="filter-btn" data-value="Data General" onclick="setManufacturer(this)">Data General</button>
+          <button class="filter-btn" data-value="DEC" onclick="setManufacturer(this)">DEC</button>
+          <button class="filter-btn" data-value="Dragon Data" onclick="setManufacturer(this)">Dragon Data</button>
+          <button class="filter-btn" data-value="Electronika" onclick="setManufacturer(this)">Electronika</button>
+          <button class="filter-btn" data-value="Elektor" onclick="setManufacturer(this)">Elektor</button>
+          <button class="filter-btn" data-value="Epson" onclick="setManufacturer(this)">Epson</button>
+          <button class="filter-btn" data-value="Frael" onclick="setManufacturer(this)">Frael</button>
+          <button class="filter-btn" data-value="Franklin" onclick="setManufacturer(this)">Franklin</button>
+          <button class="filter-btn" data-value="Galaksija" onclick="setManufacturer(this)">Galaksija</button>
+          <button class="filter-btn" data-value="Gihyo" onclick="setManufacturer(this)">Gihyo</button>
+          <button class="filter-btn" data-value="IBM" onclick="setManufacturer(this)">IBM</button>
+          <button class="filter-btn" data-value="IMSAI" onclick="setManufacturer(this)">IMSAI</button>
+          <button class="filter-btn" data-value="Intel" onclick="setManufacturer(this)">Intel</button>
+          <button class="filter-btn" data-value="Investrónica" onclick="setManufacturer(this)">Investrónica</button>
+          <button class="filter-btn" data-value="Jupiter" onclick="setManufacturer(this)">Jupiter</button>
+          <button class="filter-btn" data-value="Mattel Electronics" onclick="setManufacturer(this)">Mattel Electronics</button>
+          <button class="filter-btn" data-value="MCM" onclick="setManufacturer(this)">MCM</button>
+          <button class="filter-btn" data-value="MGT" onclick="setManufacturer(this)">MGT</button>
+          <button class="filter-btn" data-value="Microdigital" onclick="setManufacturer(this)">Microdigital</button>
+          <button class="filter-btn" data-value="MITS" onclick="setManufacturer(this)">MITS</button>
+          <button class="filter-btn" data-value="Mitsubishi" onclick="setManufacturer(this)">Mitsubishi</button>
+          <button class="filter-btn" data-value="MOS" onclick="setManufacturer(this)">MOS</button>
+          <button class="filter-btn" data-value="NEC" onclick="setManufacturer(this)">NEC</button>
+          <button class="filter-btn" data-value="NeXT" onclick="setManufacturer(this)">NeXT</button>
+          <button class="filter-btn" data-value="Ohio Scientific" onclick="setManufacturer(this)">Ohio Scientific</button>
+          <button class="filter-btn" data-value="Panasonic" onclick="setManufacturer(this)">Panasonic</button>
+          <button class="filter-btn" data-value="Philips" onclick="setManufacturer(this)">Philips</button>
+          <button class="filter-btn" data-value="Pravetz" onclick="setManufacturer(this)">Pravetz</button>
+          <button class="filter-btn" data-value="Robotron" onclick="setManufacturer(this)">Robotron</button>
+          <button class="filter-btn" data-value="Rockwell" onclick="setManufacturer(this)">Rockwell</button>
+          <button class="filter-btn" data-value="Samsung" onclick="setManufacturer(this)">Samsung</button>
+          <button class="filter-btn" data-value="SCELBI" onclick="setManufacturer(this)">SCELBI</button>
+          <button class="filter-btn" data-value="Sega" onclick="setManufacturer(this)">Sega</button>
+          <button class="filter-btn" data-value="Silicon Graphics" onclick="setManufacturer(this)">Silicon Graphics</button>
+          <button class="filter-btn" data-value="Sinclair" onclick="setManufacturer(this)">Sinclair</button>
+          <button class="filter-btn" data-value="Spectravideo" onclick="setManufacturer(this)">Spectravideo</button>
+          <button class="filter-btn" data-value="SWTPC" onclick="setManufacturer(this)">SWTPC</button>
+          <button class="filter-btn" data-value="Synertek" onclick="setManufacturer(this)">Synertek</button>
+          <button class="filter-btn" data-value="Tandy" onclick="setManufacturer(this)">Tandy</button>
+          <button class="filter-btn" data-value="Tangerine" onclick="setManufacturer(this)">Tangerine</button>
+          <button class="filter-btn" data-value="Tatung" onclick="setManufacturer(this)">Tatung</button>
+          <button class="filter-btn" data-value="Tesla" onclick="setManufacturer(this)">Tesla</button>
+          <button class="filter-btn" data-value="Texas Instruments" onclick="setManufacturer(this)">Texas Instruments</button>
+          <button class="filter-btn" data-value="Thomson" onclick="setManufacturer(this)">Thomson</button>
+          <button class="filter-btn" data-value="Tomy" onclick="setManufacturer(this)">Tomy</button>
+          <button class="filter-btn" data-value="Vector" onclick="setManufacturer(this)">Vector</button>
+          <button class="filter-btn" data-value="Vtech" onclick="setManufacturer(this)">Vtech</button>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Acorn">
+        <div class="manufacturer-label">Acorn</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/09/14/emulador-de-acorn-system-1-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/09/s1.png" alt="Acorn System 1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Acorn System 1</div>
+            <div class="ficha-year">1979</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/10/29/emulador-de-acorn-system-2-con-arduino-mega-2560/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/acorns2.png" alt="Acorn System 2" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Acorn System 2</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/11/23/emulador-de-acorn-system-3-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/acorn_system3a.png" alt="Acorn System 3" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Acorn System 3</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/11/24/emulador-de-acorn-system-4-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/system4.png" alt="Acorn System 4" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Acorn System 4</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/11/11/emulador-de-bbc-micro-model-a-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/bbca.png" alt="BBC Micro Model A" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">BBC Micro Model A</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/10/24/emulador-de-bbc-micro-model-b-con-waveshare-rp2350-pizero/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/bbc_micro.png" alt="BBC Micro Model B" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">BBC Micro Model B</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2024/10/15/emulador-de-acorn-electron-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/10/acorn_electron_2.jpg" alt="Acorn Electron" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Acorn Electron</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/08/17/emulador-de-acorn-archimedes-a440-1-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/08/a440.jpg" alt="Acorn Archimedes A440/1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Acorn Archimedes A440/1</div>
+            <div class="ficha-year">1989</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Amstrad">
+        <div class="manufacturer-label">Amstrad</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Amstrad" href="https://minibots.wordpress.com/2023/03/14/emulador-de-amstrad-cpc464-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2023/03/amstrad_cpc464.jpg" alt="Amstrad CPC464" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Amstrad CPC464</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Amstrad" href="https://minibots.wordpress.com/2024/10/15/emulador-de-amstrad-cpc6128-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/09/product-74534.jpg" alt="Amstrad CPC6128" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Amstrad CPC6128</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Amstrad" href="https://minibots.wordpress.com/2026/06/11/emulador-de-amstrad-cpc664-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/664.jpg" alt="Amstrad CPC664" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Amstrad CPC664</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Amstrad" href="https://minibots.wordpress.com/2026/04/03/emulador-de-amstrad-pcw-8256-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/pcw.jpg" alt="Amstrad PCW 8256" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Amstrad PCW 8256</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Apogee">
+        <div class="manufacturer-label">Apogee</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Apogee" href="https://minibots.wordpress.com/2026/04/01/emulador-de-zavod-bra-apogee-bk-01-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/8654cde7-a300-48da-b156-749409ddec87.png" alt="Apogee BK-01" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apogee BK-01</div>
+            <div class="ficha-year">1988</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Apple">
+        <div class="manufacturer-label">Apple</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2025/09/28/emulador-de-apple-i-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/09/captura-de-pantalla-de-2025-09-28-16-26-45.png" alt="Apple I" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple I</div>
+            <div class="ficha-year">1976</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2026/01/06/emulador-de-apple-ii-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/05/captura-de-pantalla-de-2024-05-17-14-01-47.png" alt="Apple II" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple II</div>
+            <div class="ficha-year">1977</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2024/05/17/emulador-de-apple-con-olimex-neo6502/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/05/apple_ii_plus.jpg" alt="Apple II Plus" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple II Plus</div>
+            <div class="ficha-year">1979</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2025/09/10/emulador-de-apple-e-con-olimex-neo6502/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/09/apple_iie.jpg" alt="Apple IIe" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple IIe</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2025/10/22/emulador-de-apple-macintosh-128k-con-adafruit-fruit-jam/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/10/mac_128k_01.jpg" alt="Apple Macintosh 128K" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple Macintosh 128K</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2026/08/23/emulador-de-apple-iigs-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/08/iigs.png" alt="Apple IIGS" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple IIGS</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2026/10/23/emulador-de-apple-macintosh-plus-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/apple_macintosh_plus.jpg" alt="Apple Macintosh Plus" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple Macintosh Plus</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2026/11/20/emulador-de-apple-macintosh-se-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/macintosh-se.png" alt="Apple Macintosh SE" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple Macintosh SE</div>
+            <div class="ficha-year">1987</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2026/11/02/emulador-de-apple-macintosh-lc-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/macintosh_lc.png" alt="Apple Macintosh LC" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple Macintosh LC</div>
+            <div class="ficha-year">1990</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Atari">
+        <div class="manufacturer-label">Atari</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Atari" href="https://minibots.wordpress.com/2025/11/08/emulador-de-atari-800-con-adafruit-fruit-jam/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/11/atari800.jpg" alt="Atari 800" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Atari 800</div>
+            <div class="ficha-year">1979</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Atari" href="https://minibots.wordpress.com/2026/05/11/emulador-de-atari-130xe-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/atari-130xe.jpg" alt="Atari 130XE" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Atari 130XE</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Atari" href="https://minibots.wordpress.com/2026/07/28/emulador-de-atari-mega-ste-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/atari_megaste.png" alt="Atari Mega STE" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Atari Mega STE</div>
+            <div class="ficha-year">1991</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Bandai">
+        <div class="manufacturer-label">Bandai</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Bandai" href="https://minibots.wordpress.com/2026/04/27/emulador-de-bandai-rx-78-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/b.jpg" alt="Bandai RX-78" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Bandai RX-78</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Camputers">
+        <div class="manufacturer-label">Camputers</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Camputers" href="https://minibots.wordpress.com/2025/10/05/emulador-de-camputers-lynx-96-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/10/cl96.jpg" alt="Camputers Lynx 96" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Camputers Lynx 96</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Casio">
+        <div class="manufacturer-label">Casio</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Casio" href="https://minibots.wordpress.com/2026/05/17/emulador-de-casio-pv-2000-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/05/casio_pv2000.png" alt="Casio PV-2000" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Casio PV-2000</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="CCE">
+        <div class="manufacturer-label">CCE</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="CCE" href="https://minibots.wordpress.com/2026/11/01/emulador-de-cce-mc-1000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/cce-1.png" alt="CCE MC-1000" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">CCE MC-1000</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Coleco">
+        <div class="manufacturer-label">Coleco</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Coleco" href="https://minibots.wordpress.com/2026/04/29/emulador-de-coleco-adam-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/adam.jpg" alt="Coleco Adam" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Coleco Adam</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Commodore">
+        <div class="manufacturer-label">Commodore</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2026/03/20/emulador-de-commodore-pet-2001-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/pet.png" alt="Commodore PET 2001" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore PET 2001</div>
+            <div class="ficha-year">1977</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2026/03/20/emulador-de-commodore-cbm-4032-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/cbmx.png" alt="Commodore CBM 4032" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore CBM 4032</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2023/03/03/emulador-de-commodore-vic-20-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2023/03/commodore-vic-20-vista-frontal-1.jpg" alt="Commodore VIC-20" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore VIC-20</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2024/10/05/emulador-de-commodore-c64-con-m5stack-cardputer/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/10/commodore64.jpg" alt="Commodore 64" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore 64</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2026/05/16/emulador-de-commodore-max-machine-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/05/commodore_max_machine.png" alt="Commodore MAX Machine" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore MAX Machine</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2026/03/18/emulador-de-commodore-16-con-m5stack-cardputer/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/commodore_16_002a.png" alt="Commodore 16" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore 16</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2026/04/15/emulador-de-commodore-plus-4-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/commodore_plus_4.jpg" alt="Commodore Plus/4" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore Plus/4</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2026/03/18/emulador-de-commodore-128-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/commodore_128.jpg" alt="Commodore 128" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore 128</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2026/12/02/emulador-de-commodore-amiga-1000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/12/a1000-1.png" alt="Commodore Amiga 1000" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore Amiga 1000</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2026/10/11/emulador-de-commodore-amiga-500-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/amiga500_system.jpg" alt="Commodore Amiga 500" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore Amiga 500</div>
+            <div class="ficha-year">1987</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Commodore" href="https://minibots.wordpress.com/2026/10/21/emulador-de-commodore-amiga-1200-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/a1200.png" alt="Commodore Amiga 1200" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Commodore Amiga 1200</div>
+            <div class="ficha-year">1992</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Compaq">
+        <div class="manufacturer-label">Compaq</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Compaq" href="https://minibots.wordpress.com/2026/05/09/emulador-de-compaq-deskpro/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/cd.jpg" alt="Compaq Deskpro" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Compaq Deskpro</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Compukit">
+        <div class="manufacturer-label">Compukit</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Compukit" href="https://minibots.wordpress.com/2025/09/29/emulador-de-compukit-uk101-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/09/compu.jpg" alt="Compukit UK101" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Compukit UK101</div>
+            <div class="ficha-year">1979</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Cromemco">
+        <div class="manufacturer-label">Cromemco</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Cromemco" href="https://minibots.wordpress.com/2026/04/10/emulador-de-cromemco-z-1-en-teensy-4-1/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/cromemco_z-1.jpg" alt="Cromemco Z-1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Cromemco Z-1</div>
+            <div class="ficha-year">1976</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Cromemco" href="https://minibots.wordpress.com/2026/04/12/emulador-de-cromemco-z-2-en-teensy-4-1/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/crz2.png" alt="Cromemco Z-2" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Cromemco Z-2</div>
+            <div class="ficha-year">1977</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Data General">
+        <div class="manufacturer-label">Data General</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Data General" href="https://minibots.wordpress.com/2026/09/30/emulador-de-data-general-nova-3-12-con-teensy-4-1/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/09/nova3.png" alt="Data General NOVA 3/12" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Data General NOVA 3/12</div>
+            <div class="ficha-year">1975</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="DEC">
+        <div class="manufacturer-label">DEC</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="DEC" href="https://minibots.wordpress.com/2026/04/01/emulador-de-dec-pdp-8-e-en-esp32-s3/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/living_computers_-_dec_pdp-8_31826785627.jpg" alt="DEC PDP-8/E" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">DEC PDP-8/E</div>
+            <div class="ficha-year">1970</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="DEC" href="https://minibots.wordpress.com/2026/04/04/emulador-de-dec-pdp-11-40-en-teensy-4-1/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/1140l-2742816198.jpg" alt="DEC PDP-11/40" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">DEC PDP-11/40</div>
+            <div class="ficha-year">1973</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Dragon Data">
+        <div class="manufacturer-label">Dragon Data</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Dragon Data" href="https://minibots.wordpress.com/2026/03/03/emulador-de-dragon-64-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/product-137792.png" alt="Dragon 64" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Dragon 64</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Electronika">
+        <div class="manufacturer-label">Electronika</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Electronika" href="https://minibots.wordpress.com/2026/10/30/emulador-de-electronika-bk-0010-con-waveshare-rp2350-pizero/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/bk0010.png" alt="Electronika BK-0010" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Electronika BK-0010</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Electronika" href="https://minibots.wordpress.com/2023/03/10/emulador-de-electronika-bk-0010-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2023/03/bk0010-01-sideview.jpg" alt="Electronika BK-0010.01" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Electronika BK-0010.01</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Electronika" href="https://minibots.wordpress.com/2026/03/07/emulador-de-electronika-bk-0011m-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/44.png" alt="Electronika BK-0011M" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Electronika BK-0011M</div>
+            <div class="ficha-year">1990</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Elektor">
+        <div class="manufacturer-label">Elektor</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Elektor" href="https://minibots.wordpress.com/2026/08/31/emulador-de-elektor-junior-computer-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/08/elektor_juniorcomputer.png" alt="Elektor Junior Computer" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Elektor Junior Computer</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Epson">
+        <div class="manufacturer-label">Epson</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Epson" href="https://minibots.wordpress.com/2026/08/03/emulador-de-epson-hx-20-con-raspberry-pi-pico-2/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/08/epson.png" alt="Epson HX-20" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Epson HX-20</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Frael">
+        <div class="manufacturer-label">Frael</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Frael" href="https://minibots.wordpress.com/2026/07/25/emulador-de-frael-bruc-100-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/frael-f3.png" alt="Frael BRUC 100" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Frael BRUC 100</div>
+            <div class="ficha-year">1987</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Franklin">
+        <div class="manufacturer-label">Franklin</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Franklin" href="https://minibots.wordpress.com/2026/04/29/emulador-de-franklin-ace-100-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/ace100-left.jpg" alt="Franklin ACE 100" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Franklin ACE 100</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Franklin" href="https://minibots.wordpress.com/2026/05/21/emulador-de-franklin-ace-1000-con-olimex-rp2350pc/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/05/ace1200-right.jpg" alt="Franklin ACE 1000" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Franklin ACE 1000</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Galaksija">
+        <div class="manufacturer-label">Galaksija</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Galaksija" href="https://minibots.wordpress.com/2025/04/10/emulador-de-galaksija-con-waveshare-rp2040-pizero/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/04/desktop_computer_galaksija_1983.jpg" alt="Galaksija" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Galaksija</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Gihyo">
+        <div class="manufacturer-label">Gihyo</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Gihyo" href="https://minibots.wordpress.com/2026/11/03/emulador-de-gihyo-babbage-2nd-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/b2.png" alt="Gihyo Babbage-2nd" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Gihyo Babbage-2nd</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="IBM">
+        <div class="manufacturer-label">IBM</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="IBM" href="https://minibots.wordpress.com/2026/05/06/emulador-de-ibm-pc-con-lilygo-ttgo-vga32-2/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2023/02/ibm_pc_5150.jpg" alt="IBM PC" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">IBM PC</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="IBM" href="https://minibots.wordpress.com/2025/11/05/emulador-de-ibm-pc-xt-con-adafruit-fruit-jam/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/10/xt.png" alt="IBM PC/XT" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">IBM PC/XT</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="IBM" href="https://minibots.wordpress.com/2025/11/06/emulador-de-ibm-pc-at-con-adafruit-fruit-jam/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/11/at.png" alt="IBM PC/AT" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">IBM PC/AT</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="IMSAI">
+        <div class="manufacturer-label">IMSAI</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="IMSAI" href="https://minibots.wordpress.com/2026/04/06/emulador-de-imsai-8080-en-teensy-4-1/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/imsai_8080.jpg" alt="IMSAI 8080" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">IMSAI 8080</div>
+            <div class="ficha-year">1975</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Intel">
+        <div class="manufacturer-label">Intel</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Intel" href="https://minibots.wordpress.com/2026/09/19/emulador-de-intel-intellec-4-con-arduino-uno-r3/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/09/intel_4004_081.jpg" alt="Intel Intellec 4" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Intel Intellec 4</div>
+            <div class="ficha-year">1973</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Investrónica">
+        <div class="manufacturer-label">Investrónica</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Investrónica" href="https://minibots.wordpress.com/2026/05/11/emulador-de-inves-spectrum-con-waveshare-rp2350-pizero/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/inves.png" alt="Inves Spectrum +" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Inves Spectrum +</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Jupiter">
+        <div class="manufacturer-label">Jupiter</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Jupiter" href="https://minibots.wordpress.com/2024/10/12/emulador-de-jupiter-ace-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/10/jupiter_ace.jpg" alt="Jupiter ACE" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Jupiter ACE</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Mattel Electronics">
+        <div class="manufacturer-label">Mattel Electronics</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Mattel Electronics" href="https://minibots.wordpress.com/2026/06/08/emulador-de-mattel-aquarius-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/aquarius_computer_mod.png" alt="Mattel Aquarius" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Mattel Aquarius</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="MCM">
+        <div class="manufacturer-label">MCM</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="MCM" href="https://minibots.wordpress.com/2026/10/16/emulador-de-mcm-70-con-m5stack-cardputer/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/mcm70.png" alt="MCM/70" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">MCM/70</div>
+            <div class="ficha-year">1973</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="MGT">
+        <div class="manufacturer-label">MGT</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="MGT" href="https://minibots.wordpress.com/2026/04/08/emulador-de-mgt-sam-coupe-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/sam_coupe-1.jpg" alt="MGT SAM Coupé" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">MGT SAM Coupé</div>
+            <div class="ficha-year">1989</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Microdigital">
+        <div class="manufacturer-label">Microdigital</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Microdigital" href="https://minibots.wordpress.com/2026/11/13/emulador-de-microdigital-tk2000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/tk2000.png" alt="Microdigital TK2000" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Microdigital TK2000</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="MITS">
+        <div class="manufacturer-label">MITS</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="MITS" href="https://minibots.wordpress.com/2023/02/28/emulador-de-altair-8800-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2023/10/img_7718.jpg" alt="MITS Altair 8800" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">MITS Altair 8800</div>
+            <div class="ficha-year">1974</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="MITS" href="https://minibots.wordpress.com/2025/11/16/emulador-de-mits-altair-680-con-arduino-due/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/11/mitsaltair680fullview.jpg" alt="MITS Altair 680" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">MITS Altair 680</div>
+            <div class="ficha-year">1976</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="MITS" href="https://minibots.wordpress.com/2023/10/06/emulador-de-altair-8800-con-arduino-due/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2023/10/ab.png" alt="MITS Altair 8800b" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">MITS Altair 8800b</div>
+            <div class="ficha-year">1976</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Mitsubishi">
+        <div class="manufacturer-label">Mitsubishi</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Mitsubishi" href="https://minibots.wordpress.com/2026/06/19/emulador-de-mitsubishi-ml-8000-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/mitsubishi.png" alt="Mitsubishi ML-8000" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Mitsubishi ML-8000</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="MOS">
+        <div class="manufacturer-label">MOS</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="MOS" href="https://minibots.wordpress.com/2026/06/10/emulador-de-mos-kim-1-con-arduino-uno-r3/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/kim1-1190119677.jpg" alt="MOS KIM-1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">MOS KIM-1</div>
+            <div class="ficha-year">1976</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="NEC">
+        <div class="manufacturer-label">NEC</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="NEC" href="https://minibots.wordpress.com/2026/10/31/emulador-de-nec-tk-80-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/tk80.png" alt="NEC TK-80" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NEC TK-80</div>
+            <div class="ficha-year">1976</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="NEC" href="https://minibots.wordpress.com/2026/11/21/emulador-de-nec-tk-80e-con-esp8266/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/tk80e.png" alt="NEC TK-80E" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NEC TK-80E</div>
+            <div class="ficha-year">1977</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="NEC" href="https://minibots.wordpress.com/2024/06/05/emulador-de-nec-pc-8001-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/06/61118112623224043ff4jn8n.jpg" alt="NEC PC-8001" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NEC PC-8001</div>
+            <div class="ficha-year">1979</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="NEC" href="https://minibots.wordpress.com/2026/11/14/emulador-de-nec-tk-85-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/board.png" alt="NEC TK-85" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NEC TK-85</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="NEC" href="https://minibots.wordpress.com/2024/09/24/emulador-de-nec-pc-8801-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/09/thumb_294584necpc8801.jpg" alt="NEC PC-8801" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NEC PC-8801</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="NEC" href="https://minibots.wordpress.com/2026/08/29/emulador-de-nec-pc-8801mkiisr-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/08/sr.png" alt="NEC PC-8801mkIISR" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NEC PC-8801mkIISR</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="NeXT">
+        <div class="manufacturer-label">NeXT</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="NeXT" href="https://minibots.wordpress.com/2026/10/27/emulador-de-next-nextcube-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/nextcube.png" alt="NeXT NeXTcube" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NeXT NeXTcube</div>
+            <div class="ficha-year">1990</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="NeXT" href="https://minibots.wordpress.com/2026/11/12/emulador-de-next-nextstation-turbo-color-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/next.png" alt="NeXT NeXTstation Turbo Color" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NeXT NeXTstation Turbo Color</div>
+            <div class="ficha-year">1992</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Ohio Scientific">
+        <div class="manufacturer-label">Ohio Scientific</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Ohio Scientific" href="https://minibots.wordpress.com/2025/10/02/emulador-de-osi-superboard-ii-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/10/osi-600.jpg" alt="OSI Superboard II" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">OSI Superboard II</div>
+            <div class="ficha-year">1978</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Panasonic">
+        <div class="manufacturer-label">Panasonic</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Panasonic" href="https://minibots.wordpress.com/2026/09/06/emulador-de-national-jr-100-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/09/oip-3121599197.png" alt="National JR-100" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">National JR-100</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Panasonic" href="https://minibots.wordpress.com/2026/07/16/emulador-de-national-cf-2000-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/cf2000g.png" alt="National CF-2000" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">National CF-2000</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Panasonic" href="https://minibots.wordpress.com/2026/06/27/emulador-de-panasonic-fs-a1-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/panasonic-1.png" alt="Panasonic FS-A1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Panasonic FS-A1</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Panasonic" href="https://minibots.wordpress.com/2026/07/03/emulador-de-panasonic-fs-a1fx-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/fs-a1fx.png" alt="Panasonic FS-A1FX" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Panasonic FS-A1FX</div>
+            <div class="ficha-year">1988</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Philips">
+        <div class="manufacturer-label">Philips</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Philips" href="https://minibots.wordpress.com/2026/06/13/emulador-de-philips-vg-8020-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/philips_vg8020.jpg" alt="Philips VG-8020" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Philips VG-8020</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Pravetz">
+        <div class="manufacturer-label">Pravetz</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Pravetz" href="https://minibots.wordpress.com/2024/05/31/emulador-de-oric-atmos-con-olimex-neo6502/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/05/oric-pravetz-8d.png" alt="Pravetz 8D" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Pravetz 8D</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Robotron">
+        <div class="manufacturer-label">Robotron</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Robotron" href="https://minibots.wordpress.com/2026/01/07/emulador-de-robotron-z-1013-64-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/01/robotron-z1013-64.jpg" alt="Robotron Z 1013.64" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Robotron Z 1013.64</div>
+            <div class="ficha-year">1987</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Rockwell">
+        <div class="manufacturer-label">Rockwell</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Rockwell" href="https://minibots.wordpress.com/2026/08/09/emulador-de-rockwell-aim-65-con-arduino-mega-2560/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/08/rockwell_aim-65.jpg" alt="Rockwell AIM-65" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Rockwell AIM-65</div>
+            <div class="ficha-year">1978</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Samsung">
+        <div class="manufacturer-label">Samsung</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Samsung" href="https://minibots.wordpress.com/2025/12/31/emulador-de-samsung-spc-1000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/12/spc-1000-2753048788.jpg" alt="Samsung SPC-1000" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Samsung SPC-1000</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Samsung" href="https://minibots.wordpress.com/2026/07/12/emulador-de-samsung-spc-800-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/spc800.png" alt="Samsung SPC-800" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Samsung SPC-800</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="SCELBI">
+        <div class="manufacturer-label">SCELBI</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="SCELBI" href="https://minibots.wordpress.com/2026/10/25/emulador-de-scelbi-8h-con-teensy-4-1/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/scelbi-8h.png" alt="SCELBI-8H" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">SCELBI-8H</div>
+            <div class="ficha-year">1974</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Sega">
+        <div class="manufacturer-label">Sega</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Sega" href="https://minibots.wordpress.com/2026/07/19/emulador-de-sega-sc-3000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/sega_sc-3000-black.png" alt="Sega SC-3000" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sega SC-3000</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sega" href="https://minibots.wordpress.com/2026/07/26/emulador-de-sega-sc-3000h-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/sega_sc-3000h-black.png" alt="Sega SC-3000H" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sega SC-3000H</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Silicon Graphics">
+        <div class="manufacturer-label">Silicon Graphics</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Silicon Graphics" href="https://minibots.wordpress.com/2026/11/29/emulador-de-silicon-graphics-indy-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/silicon_graphics_indy.png" alt="Silicon Graphics Indy" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Silicon Graphics Indy</div>
+            <div class="ficha-year">1993</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Sinclair">
+        <div class="manufacturer-label">Sinclair</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2026/10/14/emulador-de-science-of-cambridge-mk14-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/mk14.png" alt="Science of Cambridge MK14" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Science of Cambridge MK14</div>
+            <div class="ficha-year">1977</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2024/10/19/emulador-de-sinclair-zx80-con-waveshare-rp2040-pizero/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/10/zx80-1200x896-1.jpg" alt="Sinclair ZX80" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sinclair ZX80</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2023/03/27/emulador-de-sinclair-zx81-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2023/03/sinclair-zx81small600.jpg" alt="Sinclair ZX81" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sinclair ZX81</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2023/02/16/emulador-de-sinclair-zx-spectrum-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2023/02/spectrum-top-1200x854-1.jpg" alt="Sinclair ZX Spectrum" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sinclair ZX Spectrum</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2026/03/17/emulador-de-sinclair-ql-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/sinclair_ql.jpg" alt="Sinclair QL" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sinclair QL</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2026/04/26/emulador-de-sinclair-zx-spectrum-con-waveshare-rp2350-pizero/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/zxp.png" alt="Sinclair ZX Spectrum +" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sinclair ZX Spectrum +</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2024/02/23/emulador-de-sinclair-zx-spectrum-128-con-waveshare-rp2040-pizero/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/02/640px-zx_spectrum128k.jpg" alt="Sinclair ZX Spectrum 128" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sinclair ZX Spectrum 128</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2024/10/17/emulador-de-sinclair-zx-spectrum-128-2-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/10/1280px-zx_spectrum_plus2.jpg" alt="Sinclair ZX Spectrum 128 +2" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sinclair ZX Spectrum 128 +2</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2026/07/10/emulador-de-sinclair-zx-spectrum-128-2a-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/zx-spectrum-2a.png" alt="Sinclair ZX Spectrum 128 +2A" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sinclair ZX Spectrum 128 +2A</div>
+            <div class="ficha-year">1987</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2026/03/13/emulador-de-sinclair-zx-spectrum-128-3-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/zx_spectrum_plus3.jpeg" alt="Sinclair ZX Spectrum 128 +3" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Sinclair ZX Spectrum 128 +3</div>
+            <div class="ficha-year">1987</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Spectravideo">
+        <div class="manufacturer-label">Spectravideo</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Spectravideo" href="https://minibots.wordpress.com/2026/07/21/emulador-de-spectravideo-sv-318-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/1280px-spectravideo_svi318.png" alt="Spectravideo SV-318" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Spectravideo SV-318</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Spectravideo" href="https://minibots.wordpress.com/2026/06/06/emulador-de-spectravideo-sv-328-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/05/svi.png" alt="Spectravideo SV-328" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Spectravideo SV-328</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="SWTPC">
+        <div class="manufacturer-label">SWTPC</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="SWTPC" href="https://minibots.wordpress.com/2026/09/02/emulador-de-swtpc-6800-con-arduino-due/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/09/swtpc.png" alt="SWTPC 6800" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">SWTPC 6800</div>
+            <div class="ficha-year">1975</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Synertek">
+        <div class="manufacturer-label">Synertek</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Synertek" href="https://minibots.wordpress.com/2026/08/01/emulador-de-synertek-sym-1-con-arduino-uno-r3/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/sym1.png" alt="Synertek SYM-1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Synertek SYM-1</div>
+            <div class="ficha-year">1978</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Tandy">
+        <div class="manufacturer-label">Tandy</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Tandy" href="https://minibots.wordpress.com/2024/09/04/emulador-de-tandy-trs-80-model-i-con-olimex-duinomite-mini/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/09/tandy-trs-80-1_home-computer-museum_helmond-1920x1440-1.png" alt="Radio Shack TRS-80 Micro Computer System" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Radio Shack TRS-80 Micro Computer System</div>
+            <div class="ficha-year">1977</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Tandy" href="https://minibots.wordpress.com/2026/06/16/emulador-de-tandy-color-computer-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/trs80.png" alt="Tandy Color Computer" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tandy Color Computer</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Tandy" href="https://minibots.wordpress.com/2026/06/09/emulador-de-tandy-trs-80-color-computer-2-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/trs-80-2-1722086291.jpg" alt="Tandy Color Computer 2" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tandy Color Computer 2</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Tandy" href="https://minibots.wordpress.com/2026/07/22/emulador-de-tandy-color-computer-3-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/coco3.jpg" alt="Tandy Color Computer 3" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tandy Color Computer 3</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Tangerine">
+        <div class="manufacturer-label">Tangerine</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Tangerine" href="https://minibots.wordpress.com/2026/01/09/emulador-de-tangerine-oric-1-con-olimex-rp2040pc/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/01/oric1.jpg" alt="Tangerine Oric-1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tangerine Oric-1</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Tangerine" href="https://minibots.wordpress.com/2023/03/18/emulador-de-oric-atmos-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2023/02/oric_atmos.jpg" alt="Tangerine Oric Atmos" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tangerine Oric Atmos</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Tatung">
+        <div class="manufacturer-label">Tatung</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Tatung" href="https://minibots.wordpress.com/2026/05/29/emulador-de-tatung-einstein-tc-01-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/05/tatung-einstein-computer.png" alt="Tatung Einstein TC-01" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tatung Einstein TC-01</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Tesla">
+        <div class="manufacturer-label">Tesla</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Tesla" href="https://minibots.wordpress.com/2026/07/17/emulador-de-tesla-sapi-1-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/sapi1.jpg" alt="Tesla SAPI-1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tesla SAPI-1</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Tesla" href="https://minibots.wordpress.com/2026/07/23/emulador-de-tesla-mpd-85-1-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/pmd_85-1.png" alt="Tesla PMD 85-1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tesla PMD 85-1</div>
+            <div class="ficha-year">1985</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Tesla" href="https://minibots.wordpress.com/2026/11/04/emulador-de-tesla-pmd-85-2-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/tesla-bratislava-pmd-85-2.png" alt="Tesla PMD 85-2" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tesla PMD 85-2</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Tesla" href="https://minibots.wordpress.com/2026/11/17/emulador-de-tesla-pmd-85-2a-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/pmd-85-2a.png" alt="Tesla PMD 85-2A" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tesla PMD 85-2A</div>
+            <div class="ficha-year">1987</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Texas Instruments">
+        <div class="manufacturer-label">Texas Instruments</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Texas Instruments" href="https://minibots.wordpress.com/2026/06/23/emulador-de-texas-instruments-ti-99-4a-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/texas_instruments_ti-99-4a_white_bg.jpg" alt="Texas Instruments TI-99/4A" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Texas Instruments TI-99/4A</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Thomson">
+        <div class="manufacturer-label">Thomson</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Thomson" href="https://minibots.wordpress.com/2026/06/07/emulador-de-thomson-mo6-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/mo6.jpg" alt="Thomson MO6" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Thomson MO6</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Tomy">
+        <div class="manufacturer-label">Tomy</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Tomy" href="https://minibots.wordpress.com/2026/04/15/emulador-de-tomy-tutor-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/2905352-tomy_tutor_white_background.jpg" alt="Tomy Tutor" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tomy Tutor</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Vector">
+        <div class="manufacturer-label">Vector</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Vector" href="https://minibots.wordpress.com/2026/05/12/emulador-de-vector-06c-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/05/vector.png" alt="Vector-06C" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Vector-06C</div>
+            <div class="ficha-year">1987</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Vtech">
+        <div class="manufacturer-label">Vtech</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Vtech" href="https://minibots.wordpress.com/2026/06/14/emulador-de-vtech-laser-310-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/06/captura-de-pantalla-de-2026-06-08-11-08-04.png" alt="VTech Laser 310" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">VTech Laser 310</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">
+    <a href="https://minibots.wordpress.com">Minibots</a> is a blog dedicated to robotics, home automation, operating systems, and programming
+  </footer>
+
+  <script>
+  function setManufacturer(button) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+    const fabricante = button.getAttribute('data-value');
+
+    document.querySelectorAll('.manufacturer-block').forEach(block => {
+      const blockManufacturer = block.getAttribute('data-manufacturer-block');
+      const matches = (fabricante === 'all' || blockManufacturer === fabricante);
+      block.style.display = matches ? 'block' : 'none';
+
+      if (fabricante !== 'all' && blockManufacturer === fabricante) {
+        block.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+  </script>
+</body>
+</html>

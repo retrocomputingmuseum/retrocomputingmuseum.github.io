@@ -10,11 +10,40 @@
   <meta property="og:type" content="website">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .latest-entries { margin: 2.5rem 0; }
+    .latest-entry-card .latest-entry-image { display: block; }
+    .latest-entry-card h3 { margin-top: .2rem; }
+    .latest-entry-card .latest-entry-details { margin: .45rem 0 0; font-size: .92rem; opacity: .85; }
+    .latest-entry-type { display: inline-block; margin-top: .55rem; font-size: .8rem; font-weight: 600; opacity: .82; }
+    .year-chart { max-width: 900px; margin: 1.5rem auto 2rem; }
+    .year-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart-gridline { stroke: currentColor; stroke-width: 1; opacity: .16; }
+    .chart-axis-label, .chart-year, .chart-value { fill: currentColor; font: 13px system-ui, sans-serif; }
+    .chart-value { font-weight: 700; }
+    .chart-line { fill: none; stroke: #1a73e8; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-point { fill: #1a73e8; stroke: Canvas; stroke-width: 2; }
+    .year-chart figcaption { margin-top: .4rem; text-align: center; font-size: .9rem; opacity: .75; }
+    .chart-empty, .latest-empty { opacity: .75; }
+    @media (max-width: 560px) {
+      .chart-axis-label, .chart-year, .chart-value { font-size: 15px; }
+    }
+  </style>
 </head>
 <body>
   <header class="site">
     <div class="bar">
       <a class="brand" href="index.html">Minibots</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="timeline.html">Timeline</a></li>
+          <li><a href="computers.html">Computers</a></li>
+          <li><a href="video-game-consoles.html">Video Game Consoles</a></li>
+          <li><a href="arcades.html">Arcades</a></li>
+          <li><a href="platforms.html">Platforms</a></li>
+        </ul>
+      </nav>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark mode" hidden></button>
     </div>
   </header>
@@ -23,14 +52,109 @@
     <p class="kicker">Retrocomputing Museum</p>
     <h1>Minibots' Retrocomputing Museum</h1>
     <p class="lead">An alternative project for preserving computer systems from past decades through the use of development boards: from Arduino to FPGA, including ESP32 and Teensy.</p>
-    <p class="lead"><a href="https://minibots.wordpress.com/retroinformatica/">Coming soon</a>.</p>
+
+    <section class="latest-entries" aria-labelledby="latest-entries-heading">
+      <h2 id="latest-entries-heading">Latest entries</h2>
+      <div class="cards latest-cards">
+      <article class="card latest-entry-card">
+        <a class="latest-entry-image" href="https://minibots.wordpress.com/2026/12/02/emulador-de-commodore-amiga-1000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener"><img src="https://minibots.wordpress.com/wp-content/uploads/2026/12/a1000-1.png" alt="Commodore Amiga 1000" loading="lazy" onerror="this.onerror=null;this.style.display='none';"></a>
+        <div class="body">
+          <h3><a href="https://minibots.wordpress.com/2026/12/02/emulador-de-commodore-amiga-1000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Commodore Amiga 1000</a></h3>
+          <p class="latest-entry-details">Commodore · Lilygo TTgo VGA32</p>
+          <span class="latest-entry-type">Computers</span>
+        </div>
+      </article>
+      <article class="card latest-entry-card">
+        <a class="latest-entry-image" href="https://minibots.wordpress.com/2026/11/29/emulador-de-silicon-graphics-indy-con-hamgeek-mister/" target="_blank" rel="noopener"><img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/silicon_graphics_indy.png" alt="Silicon Graphics Indy" loading="lazy" onerror="this.onerror=null;this.style.display='none';"></a>
+        <div class="body">
+          <h3><a href="https://minibots.wordpress.com/2026/11/29/emulador-de-silicon-graphics-indy-con-hamgeek-mister/" target="_blank" rel="noopener">Silicon Graphics Indy</a></h3>
+          <p class="latest-entry-details">Silicon Graphics · HamGeek MiSTer</p>
+          <span class="latest-entry-type">Computers</span>
+        </div>
+      </article>
+      <article class="card latest-entry-card">
+        <a class="latest-entry-image" href="https://minibots.wordpress.com/2026/11/24/emulador-de-acorn-system-4-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener"><img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/system4.png" alt="Acorn System 4" loading="lazy" onerror="this.onerror=null;this.style.display='none';"></a>
+        <div class="body">
+          <h3><a href="https://minibots.wordpress.com/2026/11/24/emulador-de-acorn-system-4-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">Acorn System 4</a></h3>
+          <p class="latest-entry-details">Acorn · Olimex ESP32-SBC-FabGL</p>
+          <span class="latest-entry-type">Computers</span>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="follow-timeline" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">Follow the timeline</h2>
+      <a class="button" href="timeline.html">Follow the Timeline...</a>
+    </section>
+
+    <section class="inside-museum" aria-labelledby="inside-museum-heading">
+      <h2 id="inside-museum-heading">Inside our museum</h2>
+      <img class="hero-img" src="img/museum.jpg" alt="Inside our museum" onerror="this.style.display='none'">
+
+      <div class="cards">
+        <article class="card">
+          <img src="img/computers.jpg" alt="" onerror="this.style.display='none'">
+          <div class="body">
+            <h3><a href="computers.html">Computers</a></h3>
+            <p>Preserving the absolute golden era of home computers, from 8-bit trailblazers to 16/32-bit graphical giants.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="img/consoles.jpg" alt="" onerror="this.style.display='none'">
+          <div class="body">
+            <h3><a href="video-game-consoles.html">Video Game Consoles</a></h3>
+            <p>Recreating original console architectures, linking vintage systems to modern display paradigms.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="img/arcades.jpg" alt="" onerror="this.style.display='none'">
+          <div class="body">
+            <h3><a href="arcades.html">Arcades</a></h3>
+            <p>Bringing back real cabinet hardware logic, keeping coin-op history.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="emulators-by-year" aria-labelledby="emulators-by-year-heading">
+      <h2 id="emulators-by-year-heading">Finding and deploying new emulators</h2>
+      <p>Emulators available by year:</p>
+      <figure class="year-chart">
+<svg class="year-chart-svg" viewBox="0 0 760 330" role="img" aria-labelledby="year-chart-title year-chart-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="year-chart-title">Emulators available by year (cumulative)</title>
+<desc id="year-chart-desc">2023: 9; 2024: 23; 2025: 60; 2026: 188</desc>
+<line class="chart-gridline" x1="64" y1="276.0" x2="736" y2="276.0" />
+<text class="chart-axis-label" x="52" y="281.0" text-anchor="end">0</text>
+<line class="chart-gridline" x1="64" y1="214.0" x2="736" y2="214.0" />
+<text class="chart-axis-label" x="52" y="219.0" text-anchor="end">47</text>
+<line class="chart-gridline" x1="64" y1="152.0" x2="736" y2="152.0" />
+<text class="chart-axis-label" x="52" y="157.0" text-anchor="end">94</text>
+<line class="chart-gridline" x1="64" y1="90.0" x2="736" y2="90.0" />
+<text class="chart-axis-label" x="52" y="95.0" text-anchor="end">141</text>
+<line class="chart-gridline" x1="64" y1="28.0" x2="736" y2="28.0" />
+<text class="chart-axis-label" x="52" y="33.0" text-anchor="end">188</text>
+<polyline class="chart-line" points="64.0,264.1 288.0,245.7 512.0,196.9 736.0,28.0" />
+<circle class="chart-point" cx="64.0" cy="264.1" r="5.5" />
+<text class="chart-value" x="64.0" y="252.1" text-anchor="middle">9</text>
+<text class="chart-year" x="64.0" y="310" text-anchor="middle">2023</text>
+<circle class="chart-point" cx="288.0" cy="245.7" r="5.5" />
+<text class="chart-value" x="288.0" y="233.7" text-anchor="middle">23</text>
+<text class="chart-year" x="288.0" y="310" text-anchor="middle">2024</text>
+<circle class="chart-point" cx="512.0" cy="196.9" r="5.5" />
+<text class="chart-value" x="512.0" y="184.9" text-anchor="middle">60</text>
+<text class="chart-year" x="512.0" y="310" text-anchor="middle">2025</text>
+<circle class="chart-point" cx="736.0" cy="28.0" r="5.5" />
+<text class="chart-value" x="736.0" y="42.0" text-anchor="middle">188</text>
+<text class="chart-year" x="736.0" y="310" text-anchor="middle">2026</text>
+</svg>
+<figcaption>Cumulative number of emulator projects available by year.</figcaption>
+</figure>
+    </section>
   </main>
 
   <footer class="site">
     <a href="https://minibots.wordpress.com">Minibots</a> is a blog dedicated to robotics, home automation, operating systems, and programming
   </footer>
-
-  <script src="site.js"></script>
 </body>
 </html>
-

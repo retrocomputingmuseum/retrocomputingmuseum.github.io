@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minibots - Timeline</title>
+  <meta name="description" content="Timeline">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="index.html">Minibots</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="timeline.html" aria-current="page">Timeline</a></li>
+          <li><a href="computers.html">Computers</a></li>
+          <li><a href="video-game-consoles.html">Video Game Consoles</a></li>
+          <li><a href="arcades.html">Arcades</a></li>
+          <li><a href="platforms.html">Platforms</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark mode" hidden></button>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Retrocomputing Museum</p>
+    <h1>Timeline</h1>
+
+    <div class="timeline-wrap">
+      <div class="filter-container wide">
+        <div class="filter-row">
+          <span class="filter-label">Category</span>
+          <button class="filter-btn active" data-filter="cat" data-value="all" onclick="setCategory(this)">All</button>
+          <button class="filter-btn" data-filter="cat" data-value="ordenador" onclick="setCategory(this)">🖥️ Computers</button>
+          <button class="filter-btn" data-filter="cat" data-value="consola" onclick="setCategory(this)">🎮 Video Game Consoles</button>
+          <button class="filter-btn" data-filter="cat" data-value="arcade" onclick="setCategory(this)">🕹️ Arcades</button>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label">Era</span>
+          <button class="filter-btn active" data-filter="dec" data-value="all" onclick="setDecade(this)">All</button>
+          <button class="filter-btn" data-filter="dec" data-value="1970" onclick="setDecade(this)">1970's</button>
+          <button class="filter-btn" data-filter="dec" data-value="1980" onclick="setDecade(this)">1980's</button>
+          <button class="filter-btn" data-filter="dec" data-value="1990" onclick="setDecade(this)">1990's</button>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label">Manufacturer</span>
+          <button class="filter-btn active" data-filter="man" data-value="all" onclick="setManufacturer(this)">All manufacturers</button>
+          <button class="filter-btn" data-filter="man" data-value="Acorn" onclick="setManufacturer(this)">Acorn</button>
+          <button class="filter-btn" data-filter="man" data-value="Amstrad" onclick="setManufacturer(this)">Amstrad</button>
+          <button class="filter-btn" data-filter="man" data-value="Apple" onclick="setManufacturer(this)">Apple</button>
+          <button class="filter-btn" data-filter="man" data-value="Atari" onclick="setManufacturer(this)">Atari</button>
+          <button class="filter-btn" data-filter="man" data-value="Commodore" onclick="setManufacturer(this)">Commodore</button>
+          <button class="filter-btn" data-filter="man" data-value="NEC" onclick="setManufacturer(this)">NEC</button>
+          <button class="filter-btn" data-filter="man" data-value="Nintendo" onclick="setManufacturer(this)">Nintendo</button>
+          <button class="filter-btn" data-filter="man" data-value="Panasonic" onclick="setManufacturer(this)">Panasonic</button>
+          <button class="filter-btn" data-filter="man" data-value="Sega" onclick="setManufacturer(this)">Sega</button>
+          <button class="filter-btn" data-filter="man" data-value="Sinclair" onclick="setManufacturer(this)">Sinclair</button>
+          <button class="filter-btn" data-filter="man" data-value="Tandy" onclick="setManufacturer(this)">Tandy</button>
+          <button class="filter-btn" data-filter="man" data-value="Tesla" onclick="setManufacturer(this)">Tesla</button>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+      <div class="year-block" data-decade="1970">
+        <div class="year-label">1970</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="DEC"><a href="https://minibots.wordpress.com/2026/04/01/emulador-de-dec-pdp-8-e-en-esp32-s3/" target="_blank" rel="noopener">DEC PDP-8/E</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1970">
+        <div class="year-label">1972</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Magnavox"><a href="https://minibots.wordpress.com/2025/12/20/emulador-de-magnavox-odyssey-con-wemos-d1-mini/" target="_blank" rel="noopener">Magnavox Odyssey</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Atari"><a href="https://minibots.wordpress.com/2025/10/18/emulador-de-atari-pong-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Pong</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1970">
+        <div class="year-label">1973</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="DEC"><a href="https://minibots.wordpress.com/2026/04/04/emulador-de-dec-pdp-11-40-en-teensy-4-1/" target="_blank" rel="noopener">DEC PDP-11/40</a></div>
+          <div class="tl-title" data-manufacturer="Intel"><a href="https://minibots.wordpress.com/2026/09/19/emulador-de-intel-intellec-4-con-arduino-uno-r3/" target="_blank" rel="noopener">Intel Intellec 4</a></div>
+          <div class="tl-title" data-manufacturer="MCM"><a href="https://minibots.wordpress.com/2026/10/16/emulador-de-mcm-70-con-m5stack-cardputer/" target="_blank" rel="noopener">MCM/70</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1970">
+        <div class="year-label">1974</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="MITS"><a href="https://minibots.wordpress.com/2023/02/28/emulador-de-altair-8800-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">MITS Altair 8800</a></div>
+          <div class="tl-title" data-manufacturer="SCELBI"><a href="https://minibots.wordpress.com/2026/10/25/emulador-de-scelbi-8h-con-teensy-4-1/" target="_blank" rel="noopener">SCELBI-8H</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1970">
+        <div class="year-label">1975</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Data General"><a href="https://minibots.wordpress.com/2026/09/30/emulador-de-data-general-nova-3-12-con-teensy-4-1/" target="_blank" rel="noopener">Data General NOVA 3/12</a></div>
+          <div class="tl-title" data-manufacturer="IMSAI"><a href="https://minibots.wordpress.com/2026/04/06/emulador-de-imsai-8080-en-teensy-4-1/" target="_blank" rel="noopener">IMSAI 8080</a></div>
+          <div class="tl-title" data-manufacturer="SWTPC"><a href="https://minibots.wordpress.com/2026/09/02/emulador-de-swtpc-6800-con-arduino-due/" target="_blank" rel="noopener">SWTPC 6800</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1970">
+        <div class="year-label">1976</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Fairchild"><a href="https://minibots.wordpress.com/2025/12/14/emulador-de-fairchild-channel-f-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Fairchild Channel F</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Atari"><a href="https://minibots.wordpress.com/2025/11/16/emulador-de-arcade-breakout-con-olimex-neo6502/" target="_blank" rel="noopener">Breakout</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Apple"><a href="https://minibots.wordpress.com/2025/09/28/emulador-de-apple-i-con-esp32/" target="_blank" rel="noopener">Apple I</a></div>
+          <div class="tl-title" data-manufacturer="Cromemco"><a href="https://minibots.wordpress.com/2026/04/10/emulador-de-cromemco-z-1-en-teensy-4-1/" target="_blank" rel="noopener">Cromemco Z-1</a></div>
+          <div class="tl-title" data-manufacturer="MITS"><a href="https://minibots.wordpress.com/2025/11/16/emulador-de-mits-altair-680-con-arduino-due/" target="_blank" rel="noopener">MITS Altair 680</a></div>
+          <div class="tl-title" data-manufacturer="MITS"><a href="https://minibots.wordpress.com/2023/10/06/emulador-de-altair-8800-con-arduino-due/" target="_blank" rel="noopener">MITS Altair 8800b</a></div>
+          <div class="tl-title" data-manufacturer="MOS"><a href="https://minibots.wordpress.com/2026/06/10/emulador-de-mos-kim-1-con-arduino-uno-r3/" target="_blank" rel="noopener">MOS KIM-1</a></div>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2026/10/31/emulador-de-nec-tk-80-con-esp32/" target="_blank" rel="noopener">NEC TK-80</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1970">
+        <div class="year-label">1977</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Atari"><a href="https://minibots.wordpress.com/2025/04/23/emulador-de-atari-2600-con-m5stack-cardputer/" target="_blank" rel="noopener">Atari 2600</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Apple"><a href="https://minibots.wordpress.com/2026/01/06/emulador-de-apple-ii-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Apple II</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/03/20/emulador-de-commodore-pet-2001-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Commodore PET 2001</a></div>
+          <div class="tl-title" data-manufacturer="Cromemco"><a href="https://minibots.wordpress.com/2026/04/12/emulador-de-cromemco-z-2-en-teensy-4-1/" target="_blank" rel="noopener">Cromemco Z-2</a></div>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2026/11/21/emulador-de-nec-tk-80e-con-esp8266/" target="_blank" rel="noopener">NEC TK-80E</a></div>
+          <div class="tl-title" data-manufacturer="Tandy"><a href="https://minibots.wordpress.com/2024/09/04/emulador-de-tandy-trs-80-model-i-con-olimex-duinomite-mini/" target="_blank" rel="noopener">Radio Shack TRS-80 Micro Computer System</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2026/10/14/emulador-de-science-of-cambridge-mk14-con-esp32/" target="_blank" rel="noopener">Science of Cambridge MK14</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1970">
+        <div class="year-label">1978</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Magnavox"><a href="https://minibots.wordpress.com/2026/07/13/emulador-de-magnavox-odyssey-2-con-adafruit-fruit-jam/" target="_blank" rel="noopener">Magnavox Odyssey 2</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Taito"><a href="https://minibots.wordpress.com/2025/12/23/emulador-de-arcade-space-invaders-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Space Invaders</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Ohio Scientific"><a href="https://minibots.wordpress.com/2025/10/02/emulador-de-osi-superboard-ii-con-esp32/" target="_blank" rel="noopener">OSI Superboard II</a></div>
+          <div class="tl-title" data-manufacturer="Rockwell"><a href="https://minibots.wordpress.com/2026/08/09/emulador-de-rockwell-aim-65-con-arduino-mega-2560/" target="_blank" rel="noopener">Rockwell AIM-65</a></div>
+          <div class="tl-title" data-manufacturer="Synertek"><a href="https://minibots.wordpress.com/2026/08/01/emulador-de-synertek-sym-1-con-arduino-uno-r3/" target="_blank" rel="noopener">Synertek SYM-1</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1970">
+        <div class="year-label">1979</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Mattel Electronics"><a href="https://minibots.wordpress.com/2026/05/25/emulador-de-mattel-intellivision-con-hamgeek-mister/" target="_blank" rel="noopener">Mattel Intellivision</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Atari"><a href="https://minibots.wordpress.com/2025/11/15/emulador-de-arcade-asteroids-con-olimex-neo6502/" target="_blank" rel="noopener">Asteroids</a></div>
+          <div class="tl-title" data-manufacturer="Namco"><a href="https://minibots.wordpress.com/2025/11/18/emulador-de-arcade-galaxians-con-olimex-neo6502/" target="_blank" rel="noopener">Galaxian</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Acorn"><a href="https://minibots.wordpress.com/2026/09/14/emulador-de-acorn-system-1-con-esp32/" target="_blank" rel="noopener">Acorn System 1</a></div>
+          <div class="tl-title" data-manufacturer="Apple"><a href="https://minibots.wordpress.com/2024/05/17/emulador-de-apple-con-olimex-neo6502/" target="_blank" rel="noopener">Apple II Plus</a></div>
+          <div class="tl-title" data-manufacturer="Atari"><a href="https://minibots.wordpress.com/2025/11/08/emulador-de-atari-800-con-adafruit-fruit-jam/" target="_blank" rel="noopener">Atari 800</a></div>
+          <div class="tl-title" data-manufacturer="Compukit"><a href="https://minibots.wordpress.com/2025/09/29/emulador-de-compukit-uk101-con-esp32/" target="_blank" rel="noopener">Compukit UK101</a></div>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2024/06/05/emulador-de-nec-pc-8001-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">NEC PC-8001</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1980</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Namco"><a href="https://minibots.wordpress.com/2025/10/19/emulador-de-namco-pac-man-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Pac-Man</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Acorn"><a href="https://minibots.wordpress.com/2026/10/29/emulador-de-acorn-system-2-con-arduino-mega-2560/" target="_blank" rel="noopener">Acorn System 2</a></div>
+          <div class="tl-title" data-manufacturer="Acorn"><a href="https://minibots.wordpress.com/2026/11/23/emulador-de-acorn-system-3-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Acorn System 3</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/03/20/emulador-de-commodore-cbm-4032-con-hamgeek-mister/" target="_blank" rel="noopener">Commodore CBM 4032</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2023/03/03/emulador-de-commodore-vic-20-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Commodore VIC-20</a></div>
+          <div class="tl-title" data-manufacturer="Elektor"><a href="https://minibots.wordpress.com/2026/08/31/emulador-de-elektor-junior-computer-con-esp32/" target="_blank" rel="noopener">Elektor Junior Computer</a></div>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2026/11/14/emulador-de-nec-tk-85-con-esp32/" target="_blank" rel="noopener">NEC TK-85</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2024/10/19/emulador-de-sinclair-zx80-con-waveshare-rp2040-pizero/" target="_blank" rel="noopener">Sinclair ZX80</a></div>
+          <div class="tl-title" data-manufacturer="Tandy"><a href="https://minibots.wordpress.com/2026/06/16/emulador-de-tandy-color-computer-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Tandy Color Computer</a></div>
+          <div class="tl-title" data-manufacturer="Tesla"><a href="https://minibots.wordpress.com/2026/07/17/emulador-de-tesla-sapi-1-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Tesla SAPI-1</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1981</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Casio"><a href="https://minibots.wordpress.com/2025/05/21/emulador-de-casio-cosmo-flight-con-m5stack-cardputer/" target="_blank" rel="noopener">Casio Cosmo Flight</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Nintendo"><a href="https://minibots.wordpress.com/2026/03/14/emulador-de-arcade-donkey-kong-con-hamgeek-mister/" target="_blank" rel="noopener">Donkey Kong</a></div>
+          <div class="tl-title" data-manufacturer="Konami"><a href="https://minibots.wordpress.com/2025/11/17/emulador-de-arcade-frogger-con-olimex-neo6502/" target="_blank" rel="noopener">Frogger</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Acorn"><a href="https://minibots.wordpress.com/2026/11/24/emulador-de-acorn-system-4-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">Acorn System 4</a></div>
+          <div class="tl-title" data-manufacturer="Acorn"><a href="https://minibots.wordpress.com/2026/11/11/emulador-de-bbc-micro-model-a-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">BBC Micro Model A</a></div>
+          <div class="tl-title" data-manufacturer="Acorn"><a href="https://minibots.wordpress.com/2026/10/24/emulador-de-bbc-micro-model-b-con-waveshare-rp2350-pizero/" target="_blank" rel="noopener">BBC Micro Model B</a></div>
+          <div class="tl-title" data-manufacturer="IBM"><a href="https://minibots.wordpress.com/2026/05/06/emulador-de-ibm-pc-con-lilygo-ttgo-vga32-2/" target="_blank" rel="noopener">IBM PC</a></div>
+          <div class="tl-title" data-manufacturer="Panasonic"><a href="https://minibots.wordpress.com/2026/09/06/emulador-de-national-jr-100-con-hamgeek-mister/" target="_blank" rel="noopener">National JR-100</a></div>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2024/09/24/emulador-de-nec-pc-8801-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">NEC PC-8801</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2023/03/27/emulador-de-sinclair-zx81-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Sinclair ZX81</a></div>
+          <div class="tl-title" data-manufacturer="Texas Instruments"><a href="https://minibots.wordpress.com/2026/06/23/emulador-de-texas-instruments-ti-99-4a-con-hamgeek-mister/" target="_blank" rel="noopener">Texas Instruments TI-99/4A</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1982</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Coleco"><a href="https://minibots.wordpress.com/2026/04/17/emulador-de-coleco-colecovision-con-m5stack-cardputer/" target="_blank" rel="noopener">Coleco ColecoVision</a></div>
+          <div class="tl-title" data-manufacturer="Entex Industries"><a href="https://minibots.wordpress.com/2026/07/20/emulador-de-entex-adventure-vision-con-hamgeek-mister/" target="_blank" rel="noopener">Entex Adventure Vision</a></div>
+          <div class="tl-title" data-manufacturer="GCE"><a href="https://minibots.wordpress.com/2025/10/20/emulador-de-gce-vectrex-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">GCE Vectrex</a></div>
+          <div class="tl-title" data-manufacturer="Vtech"><a href="https://minibots.wordpress.com/2026/07/06/emulador-de-vtech-creativision-con-hamgeek-mister/" target="_blank" rel="noopener">VTech CreatiVision</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Gottlieb"><a href="https://minibots.wordpress.com/2026/03/10/emulador-de-arcade-qbert-con-hamgeek-mister/" target="_blank" rel="noopener">Q*bert</a></div>
+          <div class="tl-title" data-manufacturer="Williams"><a href="https://minibots.wordpress.com/2025/11/09/emulador-de-williams-robotron-2084-con-olimex-neo6502/" target="_blank" rel="noopener">Robotron: 2084</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2024/10/05/emulador-de-commodore-c64-con-m5stack-cardputer/" target="_blank" rel="noopener">Commodore 64</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/05/16/emulador-de-commodore-max-machine-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Commodore MAX Machine</a></div>
+          <div class="tl-title" data-manufacturer="Epson"><a href="https://minibots.wordpress.com/2026/08/03/emulador-de-epson-hx-20-con-raspberry-pi-pico-2/" target="_blank" rel="noopener">Epson HX-20</a></div>
+          <div class="tl-title" data-manufacturer="Franklin"><a href="https://minibots.wordpress.com/2026/04/29/emulador-de-franklin-ace-100-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Franklin ACE 100</a></div>
+          <div class="tl-title" data-manufacturer="Franklin"><a href="https://minibots.wordpress.com/2026/05/21/emulador-de-franklin-ace-1000-con-olimex-rp2350pc/" target="_blank" rel="noopener">Franklin ACE 1000</a></div>
+          <div class="tl-title" data-manufacturer="Jupiter"><a href="https://minibots.wordpress.com/2024/10/12/emulador-de-jupiter-ace-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Jupiter ACE</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2023/02/16/emulador-de-sinclair-zx-spectrum-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Sinclair ZX Spectrum</a></div>
+          <div class="tl-title" data-manufacturer="Tomy"><a href="https://minibots.wordpress.com/2026/04/15/emulador-de-tomy-tutor-con-hamgeek-mister/" target="_blank" rel="noopener">Tomy Tutor</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1983</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Casio"><a href="https://minibots.wordpress.com/2026/07/09/emulador-de-casio-pv-1000-con-hamgeek-mister/" target="_blank" rel="noopener">Casio PV-1000</a></div>
+          <div class="tl-title" data-manufacturer="Nintendo"><a href="https://minibots.wordpress.com/2024/12/13/emulador-de-nintendo-nes-con-picones/" target="_blank" rel="noopener">Nintendo NES</a></div>
+          <div class="tl-title" data-manufacturer="Sega"><a href="https://minibots.wordpress.com/2026/09/07/emulador-de-sega-sg-1000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Sega SG-1000</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Acorn"><a href="https://minibots.wordpress.com/2024/10/15/emulador-de-acorn-electron-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Acorn Electron</a></div>
+          <div class="tl-title" data-manufacturer="Apple"><a href="https://minibots.wordpress.com/2025/09/10/emulador-de-apple-e-con-olimex-neo6502/" target="_blank" rel="noopener">Apple IIe</a></div>
+          <div class="tl-title" data-manufacturer="Bandai"><a href="https://minibots.wordpress.com/2026/04/27/emulador-de-bandai-rx-78-con-hamgeek-mister/" target="_blank" rel="noopener">Bandai RX-78</a></div>
+          <div class="tl-title" data-manufacturer="Camputers"><a href="https://minibots.wordpress.com/2025/10/05/emulador-de-camputers-lynx-96-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Camputers Lynx 96</a></div>
+          <div class="tl-title" data-manufacturer="Casio"><a href="https://minibots.wordpress.com/2026/05/17/emulador-de-casio-pv-2000-con-hamgeek-mister/" target="_blank" rel="noopener">Casio PV-2000</a></div>
+          <div class="tl-title" data-manufacturer="Coleco"><a href="https://minibots.wordpress.com/2026/04/29/emulador-de-coleco-adam-con-hamgeek-mister/" target="_blank" rel="noopener">Coleco Adam</a></div>
+          <div class="tl-title" data-manufacturer="Dragon Data"><a href="https://minibots.wordpress.com/2026/03/03/emulador-de-dragon-64-con-hamgeek-mister/" target="_blank" rel="noopener">Dragon 64</a></div>
+          <div class="tl-title" data-manufacturer="Galaksija"><a href="https://minibots.wordpress.com/2025/04/10/emulador-de-galaksija-con-waveshare-rp2040-pizero/" target="_blank" rel="noopener">Galaksija</a></div>
+          <div class="tl-title" data-manufacturer="IBM"><a href="https://minibots.wordpress.com/2025/11/05/emulador-de-ibm-pc-xt-con-adafruit-fruit-jam/" target="_blank" rel="noopener">IBM PC/XT</a></div>
+          <div class="tl-title" data-manufacturer="Mattel Electronics"><a href="https://minibots.wordpress.com/2026/06/08/emulador-de-mattel-aquarius-con-hamgeek-mister/" target="_blank" rel="noopener">Mattel Aquarius</a></div>
+          <div class="tl-title" data-manufacturer="Mitsubishi"><a href="https://minibots.wordpress.com/2026/06/19/emulador-de-mitsubishi-ml-8000-con-hamgeek-mister/" target="_blank" rel="noopener">Mitsubishi ML-8000</a></div>
+          <div class="tl-title" data-manufacturer="Panasonic"><a href="https://minibots.wordpress.com/2026/07/16/emulador-de-national-cf-2000-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">National CF-2000</a></div>
+          <div class="tl-title" data-manufacturer="Samsung"><a href="https://minibots.wordpress.com/2025/12/31/emulador-de-samsung-spc-1000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Samsung SPC-1000</a></div>
+          <div class="tl-title" data-manufacturer="Sega"><a href="https://minibots.wordpress.com/2026/07/19/emulador-de-sega-sc-3000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Sega SC-3000</a></div>
+          <div class="tl-title" data-manufacturer="Sega"><a href="https://minibots.wordpress.com/2026/07/26/emulador-de-sega-sc-3000h-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">Sega SC-3000H</a></div>
+          <div class="tl-title" data-manufacturer="Spectravideo"><a href="https://minibots.wordpress.com/2026/07/21/emulador-de-spectravideo-sv-318-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Spectravideo SV-318</a></div>
+          <div class="tl-title" data-manufacturer="Spectravideo"><a href="https://minibots.wordpress.com/2026/06/06/emulador-de-spectravideo-sv-328-con-hamgeek-mister/" target="_blank" rel="noopener">Spectravideo SV-328</a></div>
+          <div class="tl-title" data-manufacturer="Tandy"><a href="https://minibots.wordpress.com/2026/06/09/emulador-de-tandy-trs-80-color-computer-2-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Tandy Color Computer 2</a></div>
+          <div class="tl-title" data-manufacturer="Tangerine"><a href="https://minibots.wordpress.com/2026/01/09/emulador-de-tangerine-oric-1-con-olimex-rp2040pc/" target="_blank" rel="noopener">Tangerine Oric-1</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1984</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Atari"><a href="https://minibots.wordpress.com/2026/07/18/emulador-de-atari-7800-con-m5stack-cardputer/" target="_blank" rel="noopener">Atari 7800</a></div>
+          <div class="tl-title" data-manufacturer="Sega"><a href="https://minibots.wordpress.com/2026/10/08/emulador-de-sega-sg-1000-ii-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">Sega SG-1000 II</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Namco"><a href="https://minibots.wordpress.com/2026/04/04/emulador-de-arcade-the-tower-of-druaga-con-hamgeek-mister/" target="_blank" rel="noopener">The Tower of Druaga</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Amstrad"><a href="https://minibots.wordpress.com/2023/03/14/emulador-de-amstrad-cpc464-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Amstrad CPC464</a></div>
+          <div class="tl-title" data-manufacturer="Apple"><a href="https://minibots.wordpress.com/2025/10/22/emulador-de-apple-macintosh-128k-con-adafruit-fruit-jam/" target="_blank" rel="noopener">Apple Macintosh 128K</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/03/18/emulador-de-commodore-16-con-m5stack-cardputer/" target="_blank" rel="noopener">Commodore 16</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/04/15/emulador-de-commodore-plus-4-con-hamgeek-mister/" target="_blank" rel="noopener">Commodore Plus/4</a></div>
+          <div class="tl-title" data-manufacturer="Compaq"><a href="https://minibots.wordpress.com/2026/05/09/emulador-de-compaq-deskpro/" target="_blank" rel="noopener">Compaq Deskpro</a></div>
+          <div class="tl-title" data-manufacturer="IBM"><a href="https://minibots.wordpress.com/2025/11/06/emulador-de-ibm-pc-at-con-adafruit-fruit-jam/" target="_blank" rel="noopener">IBM PC/AT</a></div>
+          <div class="tl-title" data-manufacturer="Microdigital"><a href="https://minibots.wordpress.com/2026/11/13/emulador-de-microdigital-tk2000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Microdigital TK2000</a></div>
+          <div class="tl-title" data-manufacturer="Philips"><a href="https://minibots.wordpress.com/2026/06/13/emulador-de-philips-vg-8020-con-hamgeek-mister/" target="_blank" rel="noopener">Philips VG-8020</a></div>
+          <div class="tl-title" data-manufacturer="Samsung"><a href="https://minibots.wordpress.com/2026/07/12/emulador-de-samsung-spc-800-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Samsung SPC-800</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2026/03/17/emulador-de-sinclair-ql-con-hamgeek-mister/" target="_blank" rel="noopener">Sinclair QL</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2026/04/26/emulador-de-sinclair-zx-spectrum-con-waveshare-rp2350-pizero/" target="_blank" rel="noopener">Sinclair ZX Spectrum +</a></div>
+          <div class="tl-title" data-manufacturer="Tangerine"><a href="https://minibots.wordpress.com/2023/03/18/emulador-de-oric-atmos-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Tangerine Oric Atmos</a></div>
+          <div class="tl-title" data-manufacturer="Tatung"><a href="https://minibots.wordpress.com/2026/05/29/emulador-de-tatung-einstein-tc-01-con-hamgeek-mister/" target="_blank" rel="noopener">Tatung Einstein TC-01</a></div>
+          <div class="tl-title" data-manufacturer="Vtech"><a href="https://minibots.wordpress.com/2026/06/14/emulador-de-vtech-laser-310-con-hamgeek-mister/" target="_blank" rel="noopener">VTech Laser 310</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1985</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Amstrad"><a href="https://minibots.wordpress.com/2024/10/15/emulador-de-amstrad-cpc6128-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Amstrad CPC6128</a></div>
+          <div class="tl-title" data-manufacturer="Amstrad"><a href="https://minibots.wordpress.com/2026/06/11/emulador-de-amstrad-cpc664-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Amstrad CPC664</a></div>
+          <div class="tl-title" data-manufacturer="Amstrad"><a href="https://minibots.wordpress.com/2026/04/03/emulador-de-amstrad-pcw-8256-con-hamgeek-mister/" target="_blank" rel="noopener">Amstrad PCW 8256</a></div>
+          <div class="tl-title" data-manufacturer="Atari"><a href="https://minibots.wordpress.com/2026/05/11/emulador-de-atari-130xe-con-hamgeek-mister/" target="_blank" rel="noopener">Atari 130XE</a></div>
+          <div class="tl-title" data-manufacturer="CCE"><a href="https://minibots.wordpress.com/2026/11/01/emulador-de-cce-mc-1000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">CCE MC-1000</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/03/18/emulador-de-commodore-128-con-hamgeek-mister/" target="_blank" rel="noopener">Commodore 128</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/12/02/emulador-de-commodore-amiga-1000-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Commodore Amiga 1000</a></div>
+          <div class="tl-title" data-manufacturer="Electronika"><a href="https://minibots.wordpress.com/2026/10/30/emulador-de-electronika-bk-0010-con-waveshare-rp2350-pizero/" target="_blank" rel="noopener">Electronika BK-0010</a></div>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2026/08/29/emulador-de-nec-pc-8801mkiisr-con-hamgeek-mister/" target="_blank" rel="noopener">NEC PC-8801mkIISR</a></div>
+          <div class="tl-title" data-manufacturer="Pravetz"><a href="https://minibots.wordpress.com/2024/05/31/emulador-de-oric-atmos-con-olimex-neo6502/" target="_blank" rel="noopener">Pravetz 8D</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2024/02/23/emulador-de-sinclair-zx-spectrum-128-con-waveshare-rp2040-pizero/" target="_blank" rel="noopener">Sinclair ZX Spectrum 128</a></div>
+          <div class="tl-title" data-manufacturer="Tesla"><a href="https://minibots.wordpress.com/2026/07/23/emulador-de-tesla-mpd-85-1-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Tesla PMD 85-1</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1986</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Sega"><a href="https://minibots.wordpress.com/2025/04/10/emulador-de-sega-master-system-con-picones/" target="_blank" rel="noopener">Sega Master System</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Taito"><a href="https://minibots.wordpress.com/2026/03/13/emulador-de-arcade-arkanoid-con-hamgeek-mister/" target="_blank" rel="noopener">Arkanoid</a></div>
+          <div class="tl-title" data-manufacturer="Capcom"><a href="https://minibots.wordpress.com/2026/07/07/emulador-de-arcade-legendary-wings-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Legendary Wings</a></div>
+          <div class="tl-title" data-manufacturer="Konami"><a href="https://minibots.wordpress.com/2026/03/20/emulador-de-arcade-salamander-con-hamgeek-mister/" target="_blank" rel="noopener">Salamander</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Apple"><a href="https://minibots.wordpress.com/2026/08/23/emulador-de-apple-iigs-con-hamgeek-mister/" target="_blank" rel="noopener">Apple IIGS</a></div>
+          <div class="tl-title" data-manufacturer="Apple"><a href="https://minibots.wordpress.com/2026/10/23/emulador-de-apple-macintosh-plus-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Apple Macintosh Plus</a></div>
+          <div class="tl-title" data-manufacturer="Electronika"><a href="https://minibots.wordpress.com/2023/03/10/emulador-de-electronika-bk-0010-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Electronika BK-0010.01</a></div>
+          <div class="tl-title" data-manufacturer="Gihyo"><a href="https://minibots.wordpress.com/2026/11/03/emulador-de-gihyo-babbage-2nd-con-esp32/" target="_blank" rel="noopener">Gihyo Babbage-2nd</a></div>
+          <div class="tl-title" data-manufacturer="Investrónica"><a href="https://minibots.wordpress.com/2026/05/11/emulador-de-inves-spectrum-con-waveshare-rp2350-pizero/" target="_blank" rel="noopener">Inves Spectrum +</a></div>
+          <div class="tl-title" data-manufacturer="Panasonic"><a href="https://minibots.wordpress.com/2026/06/27/emulador-de-panasonic-fs-a1-con-hamgeek-mister/" target="_blank" rel="noopener">Panasonic FS-A1</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2024/10/17/emulador-de-sinclair-zx-spectrum-128-2-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Sinclair ZX Spectrum 128 +2</a></div>
+          <div class="tl-title" data-manufacturer="Tandy"><a href="https://minibots.wordpress.com/2026/07/22/emulador-de-tandy-color-computer-3-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">Tandy Color Computer 3</a></div>
+          <div class="tl-title" data-manufacturer="Tesla"><a href="https://minibots.wordpress.com/2026/11/04/emulador-de-tesla-pmd-85-2-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">Tesla PMD 85-2</a></div>
+          <div class="tl-title" data-manufacturer="Thomson"><a href="https://minibots.wordpress.com/2026/06/07/emulador-de-thomson-mo6-con-hamgeek-mister/" target="_blank" rel="noopener">Thomson MO6</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1987</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2025/11/08/emulador-de-nec-pc-engine-con-adafruit-fruit-jam/" target="_blank" rel="noopener">NEC PC Engine</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Apple"><a href="https://minibots.wordpress.com/2026/11/20/emulador-de-apple-macintosh-se-con-hamgeek-mister/" target="_blank" rel="noopener">Apple Macintosh SE</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/10/11/emulador-de-commodore-amiga-500-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Commodore Amiga 500</a></div>
+          <div class="tl-title" data-manufacturer="Frael"><a href="https://minibots.wordpress.com/2026/07/25/emulador-de-frael-bruc-100-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Frael BRUC 100</a></div>
+          <div class="tl-title" data-manufacturer="Robotron"><a href="https://minibots.wordpress.com/2026/01/07/emulador-de-robotron-z-1013-64-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Robotron Z 1013.64</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2026/07/10/emulador-de-sinclair-zx-spectrum-128-2a-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">Sinclair ZX Spectrum 128 +2A</a></div>
+          <div class="tl-title" data-manufacturer="Sinclair"><a href="https://minibots.wordpress.com/2026/03/13/emulador-de-sinclair-zx-spectrum-128-3-con-hamgeek-mister/" target="_blank" rel="noopener">Sinclair ZX Spectrum 128 +3</a></div>
+          <div class="tl-title" data-manufacturer="Tesla"><a href="https://minibots.wordpress.com/2026/11/17/emulador-de-tesla-pmd-85-2a-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">Tesla PMD 85-2A</a></div>
+          <div class="tl-title" data-manufacturer="Vector"><a href="https://minibots.wordpress.com/2026/05/12/emulador-de-vector-06c-con-hamgeek-mister/" target="_blank" rel="noopener">Vector-06C</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1988</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Sega"><a href="https://minibots.wordpress.com/2025/10/24/emulador-de-sega-mega-drive-con-adafruit-fruit-jam/" target="_blank" rel="noopener">Sega Mega Drive</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Terminal"><a href="https://minibots.wordpress.com/2026/05/06/emulador-de-arcade-gorodki-con-hamgeek-mister/" target="_blank" rel="noopener">Gorodki</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Apogee"><a href="https://minibots.wordpress.com/2026/04/01/emulador-de-zavod-bra-apogee-bk-01-con-hamgeek-mister/" target="_blank" rel="noopener">Apogee BK-01</a></div>
+          <div class="tl-title" data-manufacturer="Panasonic"><a href="https://minibots.wordpress.com/2026/07/03/emulador-de-panasonic-fs-a1fx-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">Panasonic FS-A1FX</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1980">
+        <div class="year-label">1989</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Atari"><a href="https://minibots.wordpress.com/2025/12/24/emulador-de-atari-lynx-con-m5stack-cardputer/" target="_blank" rel="noopener">Atari Lynx</a></div>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2026/10/10/emulador-de-nec-pc-engine-supergrafx-con-hamgeek-mister/" target="_blank" rel="noopener">NEC PC Engine SuperGrafx</a></div>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2026/10/09/emulador-de-nec-turbografx-16-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">NEC TurboGrafx-16</a></div>
+          <div class="tl-title" data-manufacturer="Nintendo"><a href="https://minibots.wordpress.com/2025/04/30/emulador-de-nintendo-game-boy-con-m5stack-cardputer/" target="_blank" rel="noopener">Nintendo Game Boy</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Data East"><a href="https://minibots.wordpress.com/2026/07/11/emulador-de-arcade-act-fancer-cybernetick-hyper-weapon-con-hamgeek-mister/" target="_blank" rel="noopener">Act-Fancer Cybernetick Hyper Weapon</a></div>
+          <div class="tl-title" data-manufacturer="Irem"><a href="https://minibots.wordpress.com/2026/04/19/emulador-de-arcade-legend-of-hero-tonma-con-hamgeek-mister/" target="_blank" rel="noopener">Legend of Hero Tonma</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Acorn"><a href="https://minibots.wordpress.com/2026/08/17/emulador-de-acorn-archimedes-a440-1-con-hamgeek-mister/" target="_blank" rel="noopener">Acorn Archimedes A440/1</a></div>
+          <div class="tl-title" data-manufacturer="MGT"><a href="https://minibots.wordpress.com/2026/04/08/emulador-de-mgt-sam-coupe-con-hamgeek-mister/" target="_blank" rel="noopener">MGT SAM Coupé</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1990">
+        <div class="year-label">1990</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Amstrad"><a href="https://minibots.wordpress.com/2026/04/17/emulador-de-amstrad-gx4000-con-m5stack-cardputer/" target="_blank" rel="noopener">Amstrad GX4000</a></div>
+          <div class="tl-title" data-manufacturer="Bit Corporation"><a href="https://minibots.wordpress.com/2026/09/16/emulador-de-bit-gamate-con-hamgeek-mister/" target="_blank" rel="noopener">Bit Gamate</a></div>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/03/07/emulador-de-commodore-64-games-system-con-hamgeek-mister/" target="_blank" rel="noopener">Commodore 64 Games System</a></div>
+          <div class="tl-title" data-manufacturer="Nintendo"><a href="https://minibots.wordpress.com/2026/10/13/emulador-de-nintendo-snes-con-adafruit-fruit-jam/" target="_blank" rel="noopener">Nintendo SNES</a></div>
+          <div class="tl-title" data-manufacturer="Sega"><a href="https://minibots.wordpress.com/2025/10/24/emulador-de-sega-game-gear-con-adafruit-fruit-jam/" target="_blank" rel="noopener">Sega Game Gear</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Apple"><a href="https://minibots.wordpress.com/2026/11/02/emulador-de-apple-macintosh-lc-con-hamgeek-mister/" target="_blank" rel="noopener">Apple Macintosh LC</a></div>
+          <div class="tl-title" data-manufacturer="Electronika"><a href="https://minibots.wordpress.com/2026/03/07/emulador-de-electronika-bk-0011m-con-hamgeek-mister/" target="_blank" rel="noopener">Electronika BK-0011M</a></div>
+          <div class="tl-title" data-manufacturer="NeXT"><a href="https://minibots.wordpress.com/2026/10/27/emulador-de-next-nextcube-con-hamgeek-mister/" target="_blank" rel="noopener">NeXT NeXTcube</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1990">
+        <div class="year-label">1991</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="NEC"><a href="https://minibots.wordpress.com/2026/11/07/emulador-de-nec-turboexpress-con-waveshare-rp2350-pizero/" target="_blank" rel="noopener">NEC TurboExpress</a></div>
+          <div class="tl-title" data-manufacturer="Philips"><a href="https://minibots.wordpress.com/2026/03/15/emulador-de-philips-cd-i-210-con-hamgeek-mister/" target="_blank" rel="noopener">Philips CD-i 210</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Atari"><a href="https://minibots.wordpress.com/2026/07/28/emulador-de-atari-mega-ste-con-hamgeek-mister/" target="_blank" rel="noopener">Atari Mega STE</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1990">
+        <div class="year-label">1992</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Watara"><a href="https://minibots.wordpress.com/2026/11/16/emulador-de-watara-supervision-con-waveshare-rp2040-pizero/" target="_blank" rel="noopener">Watara Supervision</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/10/21/emulador-de-commodore-amiga-1200-con-hamgeek-mister/" target="_blank" rel="noopener">Commodore Amiga 1200</a></div>
+          <div class="tl-title" data-manufacturer="NeXT"><a href="https://minibots.wordpress.com/2026/11/12/emulador-de-next-nextstation-turbo-color-con-hamgeek-mister/" target="_blank" rel="noopener">NeXT NeXTstation Turbo Color</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1990">
+        <div class="year-label">1993</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Commodore"><a href="https://minibots.wordpress.com/2026/05/08/emulador-de-commodore-amiga-cd32-con-hamgeek-mister/" target="_blank" rel="noopener">Commodore Amiga CD32</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+        <div class="timeline-card ordenador">
+          <span class="badge badge-ordenador">Computer</span>
+          <div class="tl-title" data-manufacturer="Silicon Graphics"><a href="https://minibots.wordpress.com/2026/11/29/emulador-de-silicon-graphics-indy-con-hamgeek-mister/" target="_blank" rel="noopener">Silicon Graphics Indy</a></div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1990">
+        <div class="year-label">1994</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Sony"><a href="https://minibots.wordpress.com/2025/04/23/emulador-de-sony-playstation-con-m5stack-cardputer/" target="_blank" rel="noopener">Sony PlayStation</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1990">
+        <div class="year-label">1995</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Funtech"><a href="https://minibots.wordpress.com/2026/09/22/emulador-de-funtech-super-acan-con-hamgeek-mister/" target="_blank" rel="noopener">Funtech Super A&#x27;Can</a></div>
+        </div>
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="CAVE"><a href="https://minibots.wordpress.com/2026/07/24/emulador-de-arcade-donpachi-con-hamgeek-mister/" target="_blank" rel="noopener">DonPachi</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1990">
+        <div class="year-label">1996</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card arcade">
+          <span class="badge badge-arcade">Arcade</span>
+          <div class="tl-title" data-manufacturer="Raizing"><a href="https://minibots.wordpress.com/2026/07/15/emulador-de-arcade-battle-garegga-con-hamgeek-mister/" target="_blank" rel="noopener">Battle Garegga</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1990">
+        <div class="year-label">1998</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Nintendo"><a href="https://minibots.wordpress.com/2025/05/21/emulador-de-nintendo-game-boy-color-con-m5stack-cardputer/" target="_blank" rel="noopener">Nintendo Game Boy Color</a></div>
+          <div class="tl-title" data-manufacturer="SNK"><a href="https://minibots.wordpress.com/2025/12/06/emulador-de-snk-neo-geo-pocket-con-m5stack-cardputer/" target="_blank" rel="noopener">SNK Neo Geo Pocket</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+
+          </div>
+        </div>
+      </div>
+
+      <div class="year-block" data-decade="1990">
+        <div class="year-label">1999</div>
+        <div class="cards-container">
+          <div class="tl-side tl-left">
+        <div class="timeline-card consola">
+          <span class="badge badge-consola">Video Game Console</span>
+          <div class="tl-title" data-manufacturer="Bandai"><a href="https://minibots.wordpress.com/2025/11/30/emulador-de-bandai-wonderswan-con-m5stack-cardputer/" target="_blank" rel="noopener">Bandai WonderSwan</a></div>
+          <div class="tl-title" data-manufacturer="Bandai"><a href="https://minibots.wordpress.com/2025/12/20/emulador-de-bandai-wonderswan-color-con-m5stack-cardputer/" target="_blank" rel="noopener">Bandai WonderSwan Color</a></div>
+          <div class="tl-title" data-manufacturer="SNK"><a href="https://minibots.wordpress.com/2025/12/13/emulador-de-snk-neo-geo-pocket-color-con-m5stack-cardputer/" target="_blank" rel="noopener">SNK Neo Geo Pocket Color</a></div>
+        </div>
+          </div>
+          <div class="tl-side tl-right">
+
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">
+    <a href="https://minibots.wordpress.com">Minibots</a> is a blog dedicated to robotics, home automation, operating systems, and programming
+  </footer>
+
+  <script>
+  let currentCategory = 'all';
+  let currentDecade = 'all';
+  let currentManufacturer = 'all';
+
+  // Marca el botón pulsado como activo dentro de su grupo y devuelve su valor
+  function activate(group, button) {
+    document.querySelectorAll('[data-filter="' + group + '"]').forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+    return button.getAttribute('data-value');
+  }
+
+  function setCategory(button) {
+    currentCategory = activate('cat', button);
+    applyFilters();
+  }
+
+  function setDecade(button) {
+    currentDecade = activate('dec', button);
+    applyFilters();
+  }
+
+  function setManufacturer(button) {
+    currentManufacturer = activate('man', button);
+    applyFilters();
+  }
+
+  // Los tres filtros se combinan. Cada ficha agrupa varios modelos, así que el
+  // fabricante se filtra modelo a modelo: una ficha se oculta si no le queda
+  // ninguno visible, y un año se oculta si no le queda ninguna ficha.
+  function applyFilters() {
+    document.querySelectorAll('.year-block').forEach(block => {
+      const decadeMatch = (currentDecade === 'all' || block.getAttribute('data-decade') === currentDecade);
+      let visibleCardsInBlock = 0;
+
+      block.querySelectorAll('.timeline-card').forEach(card => {
+        const categoryMatch = (currentCategory === 'all' || card.classList.contains(currentCategory));
+        let visibleTitles = 0;
+
+        card.querySelectorAll('.tl-title').forEach(title => {
+          const manufacturerMatch = (currentManufacturer === 'all' ||
+                                     title.getAttribute('data-manufacturer') === currentManufacturer);
+          const show = decadeMatch && categoryMatch && manufacturerMatch;
+          title.style.display = show ? '' : 'none';
+          // el primer modelo visible no lleva margen superior
+          title.style.marginTop = (show && visibleTitles === 0) ? '0' : '';
+          if (show) visibleTitles++;
+        });
+
+        card.style.display = visibleTitles > 0 ? 'block' : 'none';
+        if (visibleTitles > 0) visibleCardsInBlock++;
+      });
+
+      block.style.display = visibleCardsInBlock > 0 ? 'block' : 'none';
+    });
+  }
+  </script>
+</body>
+</html>

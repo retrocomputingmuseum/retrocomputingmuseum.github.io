@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minibots - Arcades</title>
+  <meta name="description" content="Arcades">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="index.html">Minibots</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="timeline.html">Timeline</a></li>
+          <li><a href="computers.html">Computers</a></li>
+          <li><a href="video-game-consoles.html">Video Game Consoles</a></li>
+          <li><a href="arcades.html" aria-current="page">Arcades</a></li>
+          <li><a href="platforms.html">Platforms</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark mode" hidden></button>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Retrocomputing Museum</p>
+    <h1>Arcades</h1>
+    <p class="lead">From a technical perspective, the most interesting aspect of classic arcades is their architecture. This ranges from specialized hardware to the deployment of multiple processors to distribute computing power at a time when it was a fraction of what it is today.</p>
+
+    <div class="fichas" style="--page-accent: #9c27b0">
+      <div class="filter-container wide">
+        <div class="filter-row">
+          <span class="filter-label">Manufacturer</span>
+          <button class="filter-btn active" data-value="all" onclick="setManufacturer(this)">All manufacturers</button>
+          <button class="filter-btn" data-value="Atari" onclick="setManufacturer(this)">Atari</button>
+          <button class="filter-btn" data-value="Capcom" onclick="setManufacturer(this)">Capcom</button>
+          <button class="filter-btn" data-value="CAVE" onclick="setManufacturer(this)">CAVE</button>
+          <button class="filter-btn" data-value="Data East" onclick="setManufacturer(this)">Data East</button>
+          <button class="filter-btn" data-value="Gottlieb" onclick="setManufacturer(this)">Gottlieb</button>
+          <button class="filter-btn" data-value="Irem" onclick="setManufacturer(this)">Irem</button>
+          <button class="filter-btn" data-value="Konami" onclick="setManufacturer(this)">Konami</button>
+          <button class="filter-btn" data-value="Namco" onclick="setManufacturer(this)">Namco</button>
+          <button class="filter-btn" data-value="Nintendo" onclick="setManufacturer(this)">Nintendo</button>
+          <button class="filter-btn" data-value="Raizing" onclick="setManufacturer(this)">Raizing</button>
+          <button class="filter-btn" data-value="Taito" onclick="setManufacturer(this)">Taito</button>
+          <button class="filter-btn" data-value="Terminal" onclick="setManufacturer(this)">Terminal</button>
+          <button class="filter-btn" data-value="Williams" onclick="setManufacturer(this)">Williams</button>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Atari">
+        <div class="manufacturer-label">Atari</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Atari" href="https://minibots.wordpress.com/2025/10/18/emulador-de-atari-pong-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/10/signed_pong_cabinet-1.jpg" alt="Pong" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Pong</div>
+            <div class="ficha-year">1972</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Atari" href="https://minibots.wordpress.com/2025/11/16/emulador-de-arcade-breakout-con-olimex-neo6502/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/11/bo.jpg" alt="Breakout" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Breakout</div>
+            <div class="ficha-year">1976</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Atari" href="https://minibots.wordpress.com/2025/11/15/emulador-de-arcade-asteroids-con-olimex-neo6502/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/11/asteroids.jpg" alt="Asteroids" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Asteroids</div>
+            <div class="ficha-year">1979</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Capcom">
+        <div class="manufacturer-label">Capcom</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Capcom" href="https://minibots.wordpress.com/2026/07/07/emulador-de-arcade-legendary-wings-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/lw.png" alt="Legendary Wings" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Legendary Wings</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="CAVE">
+        <div class="manufacturer-label">CAVE</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="CAVE" href="https://minibots.wordpress.com/2026/07/24/emulador-de-arcade-donpachi-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/dp-1.png" alt="DonPachi" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">DonPachi</div>
+            <div class="ficha-year">1995</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Data East">
+        <div class="manufacturer-label">Data East</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Data East" href="https://minibots.wordpress.com/2026/07/11/emulador-de-arcade-act-fancer-cybernetick-hyper-weapon-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/actfancer.jpg" alt="Act-Fancer Cybernetick Hyper Weapon" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Act-Fancer Cybernetick Hyper Weapon</div>
+            <div class="ficha-year">1989</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Gottlieb">
+        <div class="manufacturer-label">Gottlieb</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Gottlieb" href="https://minibots.wordpress.com/2026/03/10/emulador-de-arcade-qbert-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/aa2748a0-abfc-408c-8560-254b4dd12854.png" alt="Q*bert" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Q*bert</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Irem">
+        <div class="manufacturer-label">Irem</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Irem" href="https://minibots.wordpress.com/2026/04/19/emulador-de-arcade-legend-of-hero-tonma-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/04/captura-de-pantalla-de-2026-04-19-16-09-56.png" alt="Legend of Hero Tonma" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Legend of Hero Tonma</div>
+            <div class="ficha-year">1989</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Konami">
+        <div class="manufacturer-label">Konami</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Konami" href="https://minibots.wordpress.com/2025/11/17/emulador-de-arcade-frogger-con-olimex-neo6502/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/11/frogger.jpg" alt="Frogger" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Frogger</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Konami" href="https://minibots.wordpress.com/2026/03/20/emulador-de-arcade-salamander-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/salamander-19957.jpg" alt="Salamander" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Salamander</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Namco">
+        <div class="manufacturer-label">Namco</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Namco" href="https://minibots.wordpress.com/2025/11/18/emulador-de-arcade-galaxians-con-olimex-neo6502/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/11/galaxian.jpg" alt="Galaxian" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Galaxian</div>
+            <div class="ficha-year">1979</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Namco" href="https://minibots.wordpress.com/2025/10/19/emulador-de-namco-pac-man-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/10/original-pacman.png" alt="Pac-Man" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Pac-Man</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Namco" href="https://minibots.wordpress.com/2026/04/04/emulador-de-arcade-the-tower-of-druaga-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/t.jpg" alt="The Tower of Druaga" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">The Tower of Druaga</div>
+            <div class="ficha-year">1984</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Nintendo">
+        <div class="manufacturer-label">Nintendo</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Nintendo" href="https://minibots.wordpress.com/2026/03/14/emulador-de-arcade-donkey-kong-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/donkey-kong-arcade.jpg" alt="Donkey Kong" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Donkey Kong</div>
+            <div class="ficha-year">1981</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Raizing">
+        <div class="manufacturer-label">Raizing</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Raizing" href="https://minibots.wordpress.com/2026/07/15/emulador-de-arcade-battle-garegga-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/battle_garegga_-_1996_-_raizing.png" alt="Battle Garegga" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Battle Garegga</div>
+            <div class="ficha-year">1996</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Taito">
+        <div class="manufacturer-label">Taito</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Taito" href="https://minibots.wordpress.com/2025/12/23/emulador-de-arcade-space-invaders-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/12/space_invaders_0-916x1024-1.jpg" alt="Space Invaders" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Space Invaders</div>
+            <div class="ficha-year">1978</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Taito" href="https://minibots.wordpress.com/2026/03/13/emulador-de-arcade-arkanoid-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/03/arkanoid-arcade-game.jpg" alt="Arkanoid" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Arkanoid</div>
+            <div class="ficha-year">1986</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Terminal">
+        <div class="manufacturer-label">Terminal</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Terminal" href="https://minibots.wordpress.com/2026/05/06/emulador-de-arcade-gorodki-con-hamgeek-mister/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/05/gorodki-38659.jpg" alt="Gorodki" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Gorodki</div>
+            <div class="ficha-year">1988</div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="manufacturer-block" data-manufacturer-block="Williams">
+        <div class="manufacturer-label">Williams</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Williams" href="https://minibots.wordpress.com/2025/11/09/emulador-de-williams-robotron-2084-con-olimex-neo6502/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/11/robotron2084.jpg" alt="Robotron: 2084" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Robotron: 2084</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">
+    <a href="https://minibots.wordpress.com">Minibots</a> is a blog dedicated to robotics, home automation, operating systems, and programming
+  </footer>
+
+  <script>
+  function setManufacturer(button) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+    const fabricante = button.getAttribute('data-value');
+
+    document.querySelectorAll('.manufacturer-block').forEach(block => {
+      const blockManufacturer = block.getAttribute('data-manufacturer-block');
+      const matches = (fabricante === 'all' || blockManufacturer === fabricante);
+      block.style.display = matches ? 'block' : 'none';
+
+      if (fabricante !== 'all' && blockManufacturer === fabricante) {
+        block.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+  </script>
+</body>
+</html>
