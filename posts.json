@@ -3768,6 +3768,25 @@
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/11/silicon_graphics_indy.png"
     },
     {
+        "id": 21028,
+        "title": "Emulador de Umtech VideoBrain Family con Lilygo TTgo VGA32",
+        "slug": "emulador-de-umtech-videobrain-family-con-lilygo-ttgo-vga32",
+        "url": "https://minibots.wordpress.com/2026/12/06/emulador-de-umtech-videobrain-family-con-lilygo-ttgo-vga32/",
+        "category": "Retroinformática",
+        "tags": [
+            "1977",
+            "Fairchild F8",
+            "Lilygo TTgo VGA32",
+            "Umtech"
+        ],
+        "manufacturer": "Umtech",
+        "model": "Umtech VideoBrain Family",
+        "year": "1977",
+        "platform": "Lilygo TTgo VGA32",
+        "thumbnail_id": 21029,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/11/videobrain.png"
+    },
+    {
         "id": 21065,
         "title": "Emulador de Commodore Amiga 1000 con Lilygo TTgo VGA32",
         "slug": "emulador-de-commodore-amiga-1000-con-lilygo-ttgo-vga32",
@@ -3788,5 +3807,27 @@
         "platform": "Lilygo TTgo VGA32",
         "thumbnail_id": 21069,
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/a1000-1.png"
+    },
+    {
+        "id": 21236,
+        "title": "Emulador de arcade Flicky con HamGeek MiSTer",
+        "slug": "emulador-de-arcade-flicky-con-hamgeek-mister",
+        "url": "https://minibots.wordpress.com/2026/12/07/emulador-de-arcade-flicky-con-hamgeek-mister/",
+        "category": "Arcades",
+        "tags": [
+            "1984",
+            "HamGeek MiSTer",
+            "NEC D780C-1",
+            "Sega",
+            "Sharp LH0080A",
+            "Sharp LH0081A",
+            "TI SN76489A"
+        ],
+        "manufacturer": "Sega",
+        "model": "Flicky",
+        "year": "1984",
+        "platform": "HamGeek MiSTer",
+        "thumbnail_id": 21247,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/flicky.jpg"
     }
 ]
