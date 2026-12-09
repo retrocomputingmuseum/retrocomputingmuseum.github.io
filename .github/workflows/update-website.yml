@@ -128,7 +128,7 @@ jobs:
 
       # Generar todas las páginas desde el mismo posts.json.
       - name: Generate home page
-        run: python generador/genera_index.py posts.json docs
+        run: python generador/generar_index.py posts.json docs
 
       - name: Generate timeline
         run: python generador/generar_timeline.py posts.json
