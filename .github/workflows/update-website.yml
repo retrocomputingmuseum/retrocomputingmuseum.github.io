@@ -25,7 +25,8 @@ permissions: {}
 
 concurrency:
   group: retrocomputing-museum-pages-${{ github.ref }}
-  cancel-in-progress: true
+  # No cancelar una ejecución que ya esté generando/guardando el sitio.
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -89,18 +90,20 @@ jobs:
           if (( ${#changed_xml[@]} == 1 )); then
             selected_xml="${changed_xml[0]}"
           else
+            # En ejecuciones manuales o al modificar el workflow, no hay un
+            # XML cambiado en el evento. En ese caso se toma el XML con nombre
+            # más reciente (formato de fecha YYYY-MM-DD en el nombre).
             mapfile -t existing_xml < <(
               find . -maxdepth 1 -type f \
                 -name 'minibots.wordpress.com.*.xml' \
-                -printf '%f\n' | sort
+                -printf '%f\n' | sort -r
             )
 
-            if (( ${#existing_xml[@]} > 1 )); then
-              echo "::error::Hay varios XML de WordPress y no se ha podido" \
-                   "identificar uno nuevo. Sube el XML nuevo para seleccionarlo."
-              exit 1
-            elif (( ${#existing_xml[@]} == 1 )); then
+            if (( ${#existing_xml[@]} > 0 )); then
               selected_xml="${existing_xml[0]}"
+              if (( ${#existing_xml[@]} > 1 )); then
+                echo "::warning::Hay varias exportaciones XML. Se utilizará la más reciente por nombre: ${selected_xml}"
+              fi
             else
               selected_xml=""
             fi
@@ -154,7 +157,10 @@ jobs:
             -print -delete
 
       # Guardar posts.json, los HTML y la limpieza de XML en el repositorio.
+      # Si main avanza mientras se ejecuta el workflow, incorporar primero
+      # los cambios remotos mediante rebase y reintentar el push.
       - name: Commit generated website and remove old XML files
+        shell: bash
         run: |
           set -euo pipefail
 
@@ -164,12 +170,40 @@ jobs:
 
           git add -A
 
+          echo "Archivos preparados para el commit:"
+          git diff --cached --stat
+
           if git diff --cached --quiet; then
             echo "No hay cambios que guardar."
-          else
-            git commit -m "Update generated museum website"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            exit 0
           fi
+
+          git commit -m "Update generated museum website"
+
+          # Puede haber otro commit en main (por ejemplo, una modificación
+          # del workflow) desde que comenzó esta ejecución. No se fuerza el
+          # push: se actualiza la base y se vuelve a intentar de forma segura.
+          for attempt in 1 2 3 4 5; do
+            echo "Sincronizando con origin/${GITHUB_REF_NAME} (intento ${attempt}/5)..."
+            git fetch origin "${GITHUB_REF_NAME}"
+
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              echo "::error::No se pudo rebasar el commit generado sobre la rama remota. Puede haber un conflicto en archivos generados."
+              exit 1
+            fi
+
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "Commit generado y publicado correctamente."
+              exit 0
+            fi
+
+            echo "El push no ha prosperado; se volverá a consultar la rama remota."
+            sleep $((attempt * 2))
+          done
+
+          echo "::error::No se pudo publicar el commit después de cinco intentos."
+          exit 1
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6.0.0
