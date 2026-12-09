@@ -1,0 +1,200 @@
+name: Update Retrocomputing Museum
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      # Exportaciones de WordPress guardadas en la raíz del repositorio.
+      - 'minibots.wordpress.com.*.xml'
+      # Fuentes y datos que pueden cambiar el contenido generado.
+      - 'generador/**'
+      - 'boards.txt'
+      - 'manufacturers.txt'
+      - 'posts.json'
+      # Recursos o páginas del sitio.
+      - 'docs/**'
+      # Permite ejecutar el proceso al instalar o modificar este workflow.
+      - '.github/workflows/update-website.yml'
+
+  # También permite regenerar manualmente desde Actions.
+  workflow_dispatch:
+
+# Los permisos se conceden por trabajo, no globalmente.
+permissions: {}
+
+concurrency:
+  group: retrocomputing-museum-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # GitHub Pages debe publicarse desde la rama principal.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pages: read
+
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+
+    steps:
+      # Checkout completo para poder comparar el push con el commit anterior.
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+
+      # Si el push incorpora o modifica un XML, utiliza ese archivo.
+      # En ejecuciones manuales o cambios de scripts/datos, utiliza el único
+      # XML de WordPress que ya esté conservado en la raíz del repositorio.
+      - name: Select WordPress XML
+        id: select-xml
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+
+          changed_xml=()
+
+          if [[ -n "${BEFORE_SHA:-}" && ! "$BEFORE_SHA" =~ ^0+$ ]] && \
+             git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            mapfile -t changed_xml < <(
+              git diff --name-only --diff-filter=ACMRT \
+                "$BEFORE_SHA" "$GITHUB_SHA" -- \
+                ':(top,glob)minibots.wordpress.com.*.xml' |
+              while IFS= read -r file; do
+                if [[ -f "$file" ]]; then
+                  printf '%s\n' "$file"
+                fi
+              done
+            )
+          fi
+
+          if (( ${#changed_xml[@]} > 1 )); then
+            echo "::error::Se ha detectado más de un XML nuevo o modificado." \
+                 "Sube una exportación completa de WordPress por ejecución."
+            exit 1
+          fi
+
+          if (( ${#changed_xml[@]} == 1 )); then
+            selected_xml="${changed_xml[0]}"
+          else
+            mapfile -t existing_xml < <(
+              find . -maxdepth 1 -type f \
+                -name 'minibots.wordpress.com.*.xml' \
+                -printf '%f\n' | sort
+            )
+
+            if (( ${#existing_xml[@]} > 1 )); then
+              echo "::error::Hay varios XML de WordPress y no se ha podido" \
+                   "identificar uno nuevo. Sube el XML nuevo para seleccionarlo."
+              exit 1
+            elif (( ${#existing_xml[@]} == 1 )); then
+              selected_xml="${existing_xml[0]}"
+            else
+              selected_xml=""
+            fi
+          fi
+
+          echo "file=${selected_xml}" >> "$GITHUB_OUTPUT"
+
+          if [[ -n "$selected_xml" ]]; then
+            echo "Se utilizará: $selected_xml"
+          else
+            echo "No hay XML de WordPress; se utilizará el posts.json existente."
+          fi
+
+      # wordpress_export.py busca manufacturers.txt y boards.txt en la raíz.
+      - name: Export WordPress XML to posts.json
+        env:
+          XML_FILE: ${{ steps.select-xml.outputs.file }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$XML_FILE" ]]; then
+            python generador/wordpress_export.py "$XML_FILE"
+          else
+            echo "Se conserva el posts.json existente."
+          fi
+
+      # Generar todas las páginas desde el mismo posts.json.
+      - name: Generate home page
+        run: python generador/genera_index.py posts.json docs
+
+      - name: Generate timeline
+        run: python generador/generar_timeline.py posts.json
+
+      - name: Generate computers, consoles and arcades
+        run: python generador/generar_fichas.py posts.json docs
+
+      - name: Generate platforms
+        run: python generador/generar_platforms.py posts.json
+
+      # Solo después de que todos los generadores hayan terminado bien,
+      # borrar las exportaciones antiguas y conservar el XML procesado.
+      - name: Remove previous WordPress XML exports
+        if: steps.select-xml.outputs.file != ''
+        env:
+          CURRENT_XML: ${{ steps.select-xml.outputs.file }}
+        run: |
+          set -euo pipefail
+          keep_xml="$(basename -- "$CURRENT_XML")"
+          find . -maxdepth 1 -type f \
+            -name 'minibots.wordpress.com.*.xml' \
+            ! -name "$keep_xml" \
+            -print -delete
+
+      # Guardar posts.json, los HTML y la limpieza de XML en el repositorio.
+      - name: Commit generated website and remove old XML files
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No hay cambios que guardar."
+          else
+            git commit -m "Update generated museum website"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6.0.0
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: docs/
+          # Incluye archivos ocultos como .nojekyll, si existe.
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
