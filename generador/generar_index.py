@@ -7,7 +7,8 @@ Genera la página de inicio estática del museo a partir de posts.json.
 Incluye:
   - Presentación del museo.
   - Las tres entradas publicadas más recientemente.
-  - Acceso a la timeline.
+  - Acceso a la timeline, con un resumen horizontal por décadas (una marca
+    representativa de cada una).
   - Sección "Inside our museum".
   - Gráfico SVG estático con el número acumulado de emuladores disponibles por año.
 
@@ -25,7 +26,7 @@ import html
 import json
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -263,6 +264,65 @@ def build_year_chart(entries: list[dict[str, Any]]) -> tuple[str, Counter[int]]:
     return chart_html, counts
 
 
+# Elige en el navegador la marca de cada década, evitando repetir la última vista.
+DECADE_BRAND_SCRIPT = """      <script>
+        document.querySelectorAll('.decade-brand').forEach(function (tag) {
+          var brands = JSON.parse(tag.dataset.brands);
+          var key = 'decade-brand-' + tag.dataset.decade;
+          var last = null;
+          try { last = localStorage.getItem(key); } catch (e) {}
+          var options = brands.filter(function (b) { return b !== last; });
+          if (!options.length) options = brands;
+          var pick = options[Math.floor(Math.random() * options.length)];
+          tag.textContent = pick;
+          try { localStorage.setItem(key, pick); } catch (e) {}
+        });
+      </script>"""
+
+
+def build_decade_timeline(entries: list[dict[str, Any]]) -> str:
+    """Genera la línea de tiempo horizontal por décadas.
+
+    La década se obtiene del campo "year" (año del equipo, no de publicación).
+    De cada década se muestra una sola marca, que cambia en cada visita: un
+    script elige al azar entre las de esa década, sin repetir la anterior. Sin
+    JavaScript se ve la que tiene más fichas. Se excluyen las
+    entradas sin fabricante o sin año, igual que en generar_timeline.py.
+    """
+    by_decade: defaultdict[int, Counter[str]] = defaultdict(Counter)
+    for entry in entries:
+        manufacturer = str(entry.get("manufacturer") or "").strip()
+        if not manufacturer or manufacturer.lower() == "null":
+            continue
+        try:
+            year = int(str(entry.get("year")).strip()[:4])
+        except ValueError:
+            continue
+        by_decade[(year // 10) * 10][manufacturer] += 1
+
+    if not by_decade:
+        return ""
+
+    items = []
+    for decade in sorted(by_decade):
+        brand, _ = min(
+            by_decade[decade].items(), key=lambda item: (-item[1], item[0].lower())
+        )
+        brands = escape(json.dumps(sorted(by_decade[decade], key=str.lower)))
+        items.append(
+            f'''        <li class="decade-item">
+          <span class="decade-label"><a href="timeline.html#{decade}">{decade}'s</a></span>
+          <span class="decade-brand" data-decade="{decade}" data-brands="{brands}">{escape(brand)}</span>
+        </li>'''
+        )
+
+    items_html = "\n".join(items)
+    return f'''      <ol class="decade-timeline" aria-label="Timeline by decade">
+{items_html}
+      </ol>
+{DECADE_BRAND_SCRIPT}'''
+
+
 def build_navigation() -> str:
     items = []
     for href, label in NAV_ITEMS:
@@ -276,6 +336,15 @@ def build_index(entries: list[dict[str, Any]]) -> tuple[str, Counter[int]]:
     latest_entries = [entry for _, entry in ordered[:3]]
     latest_html = "\n".join(make_latest_card(entry) for entry in latest_entries)
     chart_html, counts = build_year_chart(entries)
+    decade_timeline_html = build_decade_timeline(entries)
+    if not decade_timeline_html:
+        # Sin datos para la línea temporal se mantiene el botón, para no dejar la sección vacía.
+        print(
+            "Aviso: no hay línea temporal porque ninguna entrada tiene a la vez "
+            "\'manufacturer\' y \'year\'.",
+            file=sys.stderr,
+        )
+        decade_timeline_html = '      <a class="button" href="timeline.html">Follow the Timeline...</a>'
 
     if not latest_html:
         latest_html = '      <p class="latest-empty">No entries are available yet.</p>'
@@ -308,6 +377,20 @@ def build_index(entries: list[dict[str, Any]]) -> tuple[str, Counter[int]]:
     .chart-point {{ fill: #1a73e8; stroke: Canvas; stroke-width: 2; }}
     .year-chart figcaption {{ margin-top: .4rem; text-align: center; font-size: .9rem; opacity: .75; }}
     .chart-empty, .latest-empty {{ opacity: .75; }}
+    .decade-timeline {{ display: flex; margin: 1.75rem 0 0; padding: 0 0 .5rem; list-style: none; overflow-x: auto; }}
+    .decade-item {{ position: relative; flex: 1 0 7.5rem; display: flex; flex-direction: column; align-items: center; padding: 0 .35rem; text-align: center; }}
+    .decade-label {{ font-weight: 700; font-size: 1.15rem; line-height: 1.5rem; }}
+    .decade-label a {{ color: var(--accent); }}
+    /* Punto sobre el eje */
+    .decade-label::after {{ content: ""; display: block; position: relative; z-index: 1; width: 14px; height: 14px; margin: .6rem auto 0; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }}
+    /* Eje horizontal: cada década dibuja su tramo; los extremos empiezan y acaban en el punto */
+    .decade-item::before {{ content: ""; position: absolute; top: calc(2.1rem + 5px); left: 0; right: 0; height: 3px; background: var(--border-dashed); }}
+    .decade-item:first-child::before {{ left: 50%; }}
+    .decade-item:last-child::before {{ right: 50%; }}
+    .decade-item:only-child::before {{ display: none; }}
+    /* Etiqueta de marca, unida al punto */
+    .decade-brand {{ position: relative; margin-top: 1.1rem; padding: .35rem .75rem; background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 8px; font-size: .9rem; font-weight: 600; max-width: 100%; overflow-wrap: anywhere; }}
+    .decade-brand::before {{ content: ""; position: absolute; bottom: calc(100% + 3px); left: 50%; width: 2px; height: .85rem; margin-left: -1px; background: var(--accent); opacity: .5; }}
     @media (max-width: 560px) {{
       .chart-axis-label, .chart-year, .chart-value {{ font-size: 15px; }}
     }}
@@ -340,7 +423,7 @@ def build_index(entries: list[dict[str, Any]]) -> tuple[str, Counter[int]]:
 
     <section class="follow-timeline" aria-labelledby="timeline-heading">
       <h2 id="timeline-heading">Follow the timeline</h2>
-      <a class="button" href="timeline.html">Follow the Timeline...</a>
+{decade_timeline_html}
     </section>
 
     <section class="inside-museum" aria-labelledby="inside-museum-heading">
@@ -423,7 +506,7 @@ def main() -> int:
         print(f"Error al generar el índice: {exc}", file=sys.stderr)
         return 1
 
-    print(f"Generado: {output_path}")
+    print(f"Generado: {output_path.resolve()}")
     print(f"Entradas procesadas: {len(entries)}")
     print("Últimas entradas:")
     for _, entry in sorted(enumerate(entries), key=entry_sort_key, reverse=True)[:3]:

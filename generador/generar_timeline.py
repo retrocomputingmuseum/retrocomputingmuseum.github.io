@@ -27,7 +27,7 @@ Uso:
 La página resultante enlaza style.css y components.css con rutas relativas;
 por tanto, se guarda por defecto en docs/, junto a los recursos del sitio.
 
-Filtros: Category, Era (década) y Manufacturer. Los tres se combinan. El filtro
+Filtros: Category, Era (década) y Main Manufacturers (multiselección). Los tres se combinan. El filtro
 de fabricante solo ofrece las marcas con MIN_ITEMS_FABRICANTE o más ítems en la
 línea de tiempo (sumando todas las categorías); el resto de marcas siguen
 apareciendo en la línea de tiempo cuando el filtro está en "All manufacturers".
@@ -170,8 +170,16 @@ def build_timeline_html(entries):
 
     # --- Bloques de año ---
     year_blocks = []
+    anchored_decades = set()
     for year in years_sorted:
         decade = (year // 10) * 10
+
+        # El primer año de cada década lleva el ancla (timeline.html#1980).
+        # scroll-margin-top evita que la cabecera fija lo tape.
+        anchor = ""
+        if decade not in anchored_decades:
+            anchored_decades.add(decade)
+            anchor = f' id="{decade}" style="scroll-margin-top: 6rem"'
 
         # Agrupar las entradas del año por categoría (clase CSS)
         por_categoria = defaultdict(list)
@@ -194,7 +202,7 @@ def build_timeline_html(entries):
         left_cards = "\n".join(lados["left"])
         right_cards = "\n".join(lados["right"])
 
-        year_blocks.append(f"""      <div class="year-block" data-decade="{decade}">
+        year_blocks.append(f"""      <div class="year-block"{anchor} data-decade="{decade}">
         <div class="year-label">{year}</div>
         <div class="cards-container">
           <div class="tl-side tl-left">
@@ -232,7 +240,7 @@ def build_timeline_html(entries):
 
 TIMELINE_JS = """  let currentCategory = 'all';
   let currentDecade = 'all';
-  let currentManufacturer = 'all';
+  const selectedManufacturers = new Set();  // vacío = todos
 
   // Marca el botón pulsado como activo dentro de su grupo y devuelve su valor
   function activate(group, button) {
@@ -251,8 +259,27 @@ TIMELINE_JS = """  let currentCategory = 'all';
     applyFilters();
   }
 
+  // Multiselección: cada pulsación sobre un fabricante lo añade a la selección;
+  // una segunda pulsación lo quita. "All manufacturers" vacía la selección.
   function setManufacturer(button) {
-    currentManufacturer = activate('man', button);
+    const value = button.getAttribute('data-value');
+    const buttons = document.querySelectorAll('[data-filter="man"]');
+    const allButton = document.querySelector('[data-filter="man"][data-value="all"]');
+
+    if (value === 'all') {
+      selectedManufacturers.clear();
+    } else if (selectedManufacturers.has(value)) {
+      selectedManufacturers.delete(value);
+    } else {
+      selectedManufacturers.add(value);
+    }
+
+    buttons.forEach(btn => {
+      const v = btn.getAttribute('data-value');
+      if (v === 'all') return;
+      btn.classList.toggle('active', selectedManufacturers.has(v));
+    });
+    allButton.classList.toggle('active', selectedManufacturers.size === 0);
     applyFilters();
   }
 
@@ -269,8 +296,8 @@ TIMELINE_JS = """  let currentCategory = 'all';
         let visibleTitles = 0;
 
         card.querySelectorAll('.tl-title').forEach(title => {
-          const manufacturerMatch = (currentManufacturer === 'all' ||
-                                     title.getAttribute('data-manufacturer') === currentManufacturer);
+          const manufacturerMatch = (selectedManufacturers.size === 0 ||
+                                     selectedManufacturers.has(title.getAttribute('data-manufacturer')));
           const show = decadeMatch && categoryMatch && manufacturerMatch;
           title.style.display = show ? '' : 'none';
           // el primer modelo visible no lleva margen superior
@@ -293,7 +320,7 @@ def build_page(timeline_body, decade_buttons, manufacturer_buttons):
         manufacturer_row = f"""
 
         <div class="filter-row">
-          <span class="filter-label">Manufacturer</span>
+          <span class="filter-label">Main Manufacturers</span>
           {manufacturer_buttons}
         </div>"""
 

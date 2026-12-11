@@ -50,7 +50,7 @@
         </div>
 
         <div class="filter-row">
-          <span class="filter-label">Manufacturer</span>
+          <span class="filter-label">Main Manufacturers</span>
           <button class="filter-btn active" data-filter="man" data-value="all" onclick="setManufacturer(this)">All manufacturers</button>
           <button class="filter-btn" data-filter="man" data-value="Acorn" onclick="setManufacturer(this)">Acorn</button>
           <button class="filter-btn" data-filter="man" data-value="Amstrad" onclick="setManufacturer(this)">Amstrad</button>
@@ -69,7 +69,7 @@
 
       <div class="timeline">
 
-      <div class="year-block" data-decade="1970">
+      <div class="year-block" id="1970" style="scroll-margin-top: 6rem" data-decade="1970">
         <div class="year-label">1970</div>
         <div class="cards-container">
           <div class="tl-side tl-left">
@@ -255,7 +255,7 @@
         </div>
       </div>
 
-      <div class="year-block" data-decade="1980">
+      <div class="year-block" id="1980" style="scroll-margin-top: 6rem" data-decade="1980">
         <div class="year-label">1980</div>
         <div class="cards-container">
           <div class="tl-side tl-left">
@@ -553,7 +553,7 @@
         </div>
       </div>
 
-      <div class="year-block" data-decade="1990">
+      <div class="year-block" id="1990" style="scroll-margin-top: 6rem" data-decade="1990">
         <div class="year-label">1990</div>
         <div class="cards-container">
           <div class="tl-side tl-left">
@@ -726,7 +726,7 @@
   <script>
   let currentCategory = 'all';
   let currentDecade = 'all';
-  let currentManufacturer = 'all';
+  const selectedManufacturers = new Set();  // vacío = todos
 
   // Marca el botón pulsado como activo dentro de su grupo y devuelve su valor
   function activate(group, button) {
@@ -745,8 +745,27 @@
     applyFilters();
   }
 
+  // Multiselección: cada pulsación sobre un fabricante lo añade a la selección;
+  // una segunda pulsación lo quita. "All manufacturers" vacía la selección.
   function setManufacturer(button) {
-    currentManufacturer = activate('man', button);
+    const value = button.getAttribute('data-value');
+    const buttons = document.querySelectorAll('[data-filter="man"]');
+    const allButton = document.querySelector('[data-filter="man"][data-value="all"]');
+
+    if (value === 'all') {
+      selectedManufacturers.clear();
+    } else if (selectedManufacturers.has(value)) {
+      selectedManufacturers.delete(value);
+    } else {
+      selectedManufacturers.add(value);
+    }
+
+    buttons.forEach(btn => {
+      const v = btn.getAttribute('data-value');
+      if (v === 'all') return;
+      btn.classList.toggle('active', selectedManufacturers.has(v));
+    });
+    allButton.classList.toggle('active', selectedManufacturers.size === 0);
     applyFilters();
   }
 
@@ -763,8 +782,8 @@
         let visibleTitles = 0;
 
         card.querySelectorAll('.tl-title').forEach(title => {
-          const manufacturerMatch = (currentManufacturer === 'all' ||
-                                     title.getAttribute('data-manufacturer') === currentManufacturer);
+          const manufacturerMatch = (selectedManufacturers.size === 0 ||
+                                     selectedManufacturers.has(title.getAttribute('data-manufacturer')));
           const show = decadeMatch && categoryMatch && manufacturerMatch;
           title.style.display = show ? '' : 'none';
           // el primer modelo visible no lleva margen superior
