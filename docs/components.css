@@ -2,9 +2,11 @@
    Usa las variables de style.css, así que sigue el modo claro/oscuro del sistema. */
 
 :root {
-  --c-ordenador: #00808c;   /* cian-petróleo, variación del verde corporativo */
-  --c-consola: #c2410c;     /* naranja quemado */
-  --c-arcade: #4d7c0f;      /* lima */
+  /* Escala de verdes corporativos: oscuro (consolas), medio (ordenadores) y claro (arcades) */
+  --c-ordenador: #057a6e;
+  --c-consola: #033b36;
+  --c-arcade: #2fe0c8;
+  --c-arcade-text: #0b0d12;   /* el verde claro no admite texto blanco */
 }
 
 /* ---------- Filtros (comunes) ---------- */
@@ -50,7 +52,7 @@
 .filter-btn.active {
   background: var(--page-accent, var(--c-ordenador));
   border-color: var(--page-accent, var(--c-ordenador));
-  color: #fff;
+  color: var(--page-accent-text, #fff);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
@@ -137,7 +139,7 @@
 }
 .badge-ordenador { background: var(--c-ordenador); }
 .badge-consola   { background: var(--c-consola); }
-.badge-arcade    { background: var(--c-arcade); }
+.badge-arcade    { background: var(--c-arcade); color: var(--c-arcade-text); }
 
 .tl-title { font-size: 1.05rem; font-weight: 600; color: var(--text); margin: 0 0 2px 0; }
 .tl-title + .tl-title { margin-top: 4px; }
@@ -157,7 +159,7 @@
 .platform-label {
   display: inline-block;
   background: var(--page-accent);
-  color: #fff;
+  color: var(--page-accent-text, #fff);
   font-weight: bold;
   font-size: 0.9rem;
   padding: 4px 10px;

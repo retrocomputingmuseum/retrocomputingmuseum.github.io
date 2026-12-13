@@ -330,8 +330,8 @@ INDEX_HEAD = """  <meta property="og:title" content="Minibots">
     .chart-gridline { stroke: currentColor; stroke-width: 1; opacity: .16; }
     .chart-axis-label, .chart-year, .chart-value { fill: currentColor; font: 13px "Open Sans", system-ui, sans-serif; }
     .chart-value { font-weight: 700; }
-    .chart-line { fill: none; stroke: #00808c; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-    .chart-point { fill: #00808c; stroke: Canvas; stroke-width: 2; }
+    .chart-line { fill: none; stroke: #057a6e; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-point { fill: #057a6e; stroke: Canvas; stroke-width: 2; }
     .year-chart figcaption { margin-top: .4rem; text-align: center; font-size: .9rem; opacity: .75; }
     .chart-empty, .latest-empty { opacity: .75; }
     .decade-timeline { display: flex; margin: 1.75rem 0 0; padding: 0 0 .5rem; list-style: none; overflow-x: auto; }

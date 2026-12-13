@@ -44,7 +44,7 @@ PAGES = {
     "ordenador": {
         "filename": "computers.html",
         "page_title": "Computers",
-        "accent": "#1a73e8",
+        "accent": "var(--c-ordenador)",
         "lead": ("They are part of the history of computing. Some were pioneers; others followed "
                  "in their footsteps. During the 1970s and 1980s, they left their mark on more than "
                  "one generation of enthusiasts and professionals, and their influence continues to this day."),
@@ -52,7 +52,7 @@ PAGES = {
     "consola": {
         "filename": "video-game-consoles.html",
         "page_title": "Video Game Consoles",
-        "accent": "#e91e63",
+        "accent": "var(--c-consola)",
         "lead": ("Since the dawn of home computing, video game consoles have served as a showcase for "
                  "the graphical capabilities of computers. Many of the video game consoles of the 1970s "
                  "and 1980s shared the same processor as the most popular home computers of the time."),
@@ -60,7 +60,8 @@ PAGES = {
     "arcade": {
         "filename": "arcades.html",
         "page_title": "Arcades",
-        "accent": "#9c27b0",
+        "accent": "var(--c-arcade)",
+        "accent_text": "var(--c-arcade-text)",   # el verde claro lleva texto oscuro
         "lead": ("From a technical perspective, the most interesting aspect of classic arcades is their "
                  "architecture. This ranges from specialized hardware to the deployment of multiple "
                  "processors to distribute computing power at a time when it was a fraction of what it is today."),
@@ -177,7 +178,11 @@ FICHAS_JS = """  function setManufacturer(button) {
 
 
 def build_page(page_info, body_html, manufacturer_buttons_html):
-    body = f"""    <div class="fichas" style="--page-accent: {page_info['accent']}">
+    accent_style = f"--page-accent: {page_info['accent']}"
+    if page_info.get("accent_text"):
+        accent_style += f"; --page-accent-text: {page_info['accent_text']}"
+
+    body = f"""    <div class="fichas" style="{accent_style}">
       <div class="filter-container wide">
         <div class="filter-row">
           <span class="filter-label">Manufacturer</span>
