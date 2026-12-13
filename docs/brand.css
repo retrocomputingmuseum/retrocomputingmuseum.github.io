@@ -1,0 +1,54 @@
+/* brand.css
+   Tipografías, color de títulos y logo de la cabecera.
+   Se enlaza DESPUÉS de style.css y components.css (no los sustituye).
+   Enlázalo también en index.html y en las páginas escritas a mano. */
+
+:root {
+  --font-heading: "Share Tech", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --heading-color: #00bfa5;            /* oscuro (por defecto, igual que style.css) */
+}
+
+/* Claro automático (sistema), salvo que el usuario haya forzado el oscuro */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --heading-color: #00796b; }
+}
+/* Claro forzado con el botón de la cabecera */
+:root[data-theme="light"] { --heading-color: #00796b; }
+
+/* Texto normal */
+body { font-family: var(--font-body); }
+button, input, select, textarea { font-family: inherit; }
+
+/* Títulos: Share Tech en negrita y color propio.
+   (Share Tech solo existe en peso 400: el navegador sintetiza la negrita.) */
+body h1, body h2, body h3, body h4,
+body header.site .brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+/* Etiquetas y títulos de fichas: solo cambia la fuente.
+   Su color no se toca (las etiquetas llevan texto blanco sobre fondo de color). */
+body .platform-label,
+body .manufacturer-label,
+body .year-label,
+body .decade-label,
+body .tl-title,
+body .ficha-title {
+  font-family: var(--font-heading);
+}
+
+/* Logo a la izquierda de "Minibots" */
+header.site .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+header.site .brand-logo {
+  height: 44px;
+  width: auto;
+  flex: none;
+}

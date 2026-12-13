@@ -25,12 +25,15 @@ NAV = [
 ]
 
 
-def render_page(*, current, title, description, heading, lead="", body, script=""):
+def render_page(*, current, title, description, heading, lead="", body, script="",
+                extra_head="", components=True):
     """Devuelve una página HTML completa dentro del marco del sitio.
 
     current:  nombre de fichero de la página (para marcar el menú activo)
     body:     HTML del contenido (ya escapado)
     script:   JavaScript propio de la página (sin etiquetas <script>)
+    extra_head:  HTML extra para el <head> (meta og:, <style> propio...), tal cual
+    components:  False para no enlazar components.css (p. ej. en la portada)
     """
     nav_items = []
     for href, label in NAV:
@@ -39,6 +42,8 @@ def render_page(*, current, title, description, heading, lead="", body, script="
     nav_html = "\n".join(nav_items)
 
     lead_html = f'    <p class="lead">{html.escape(lead)}</p>\n' if lead else ""
+    components_html = '  <link rel="stylesheet" href="components.css">\n' if components else ""
+    extra_head_html = extra_head + "\n" if extra_head else ""
     script_html = f"\n  <script>\n{script}\n  </script>\n" if script else ""
 
     return f"""<!doctype html>
@@ -49,13 +54,19 @@ def render_page(*, current, title, description, heading, lead="", body, script="
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
   <script src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Share+Tech&amp;display=swap">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="components.css">
-</head>
+{components_html}  <link rel="stylesheet" href="brand.css">
+{extra_head_html}</head>
 <body>
   <header class="site">
     <div class="bar">
-      <a class="brand" href="index.html">Minibots</a>
+      <a class="brand" href="{BLOG_URL}">
+        <img src="img/minibots.png" alt="" class="brand-logo">
+        <span>Minibots</span>
+      </a>
       <nav aria-label="Main">
         <ul>
 {nav_html}

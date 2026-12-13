@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Minibots</title>
-  <meta name="description" content="Minibots' Retrocomputing Museum">
+  <meta name="description" content="Minibots&#x27; Retrocomputing Museum">
+  <script src="theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Share+Tech&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="brand.css">
   <meta property="og:title" content="Minibots">
   <meta property="og:description" content="Minibots' Retrocomputing Museum">
   <meta property="og:type" content="website">
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css">
   <style>
     .latest-entries { margin: 2.5rem 0; }
     .latest-entry-card .latest-entry-image { display: block; }
@@ -19,7 +23,7 @@
     .year-chart { max-width: 900px; margin: 1.5rem auto 2rem; }
     .year-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
     .chart-gridline { stroke: currentColor; stroke-width: 1; opacity: .16; }
-    .chart-axis-label, .chart-year, .chart-value { fill: currentColor; font: 13px system-ui, sans-serif; }
+    .chart-axis-label, .chart-year, .chart-value { fill: currentColor; font: 13px "Open Sans", system-ui, sans-serif; }
     .chart-value { font-weight: 700; }
     .chart-line { fill: none; stroke: #1a73e8; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
     .chart-point { fill: #1a73e8; stroke: Canvas; stroke-width: 2; }
@@ -47,7 +51,10 @@
 <body>
   <header class="site">
     <div class="bar">
-      <a class="brand" href="index.html">Minibots</a>
+      <a class="brand" href="https://minibots.wordpress.com">
+        <img src="img/minibots.png" alt="" class="brand-logo">
+        <span>Minibots</span>
+      </a>
       <nav aria-label="Main">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
@@ -64,7 +71,7 @@
 
   <main>
     <p class="kicker">Retrocomputing Museum</p>
-    <h1>Minibots' Retrocomputing Museum</h1>
+    <h1>Minibots&#x27; Retrocomputing Museum</h1>
     <p class="lead">An alternative project for preserving computer systems from past decades through the use of development boards: from Arduino to FPGA, including ESP32 and Teensy.</p>
 
     <section class="latest-entries" aria-labelledby="latest-entries-heading">

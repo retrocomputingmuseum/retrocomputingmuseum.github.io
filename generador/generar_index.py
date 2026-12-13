@@ -31,20 +31,12 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
+from plantilla_sitio import render_page
+
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = PROJECT_ROOT / "posts.json"
 DEFAULT_OUTPUT = PROJECT_ROOT / "docs"
-BLOG_URL = "https://minibots.wordpress.com"
-
-NAV_ITEMS = [
-    ("index.html", "Home"),
-    ("timeline.html", "Timeline"),
-    ("computers.html", "Computers"),
-    ("video-game-consoles.html", "Video Game Consoles"),
-    ("arcades.html", "Arcades"),
-    ("platforms.html", "Platforms"),
-]
 
 # WordPress añade la fecha al permalink. Se admiten mes y día de uno o dos dígitos.
 PERMALINK_DATE_RE = re.compile(r"/(20\d{2})/(\d{1,2})/(\d{1,2})(?:/|$)")
@@ -323,12 +315,43 @@ def build_decade_timeline(entries: list[dict[str, Any]]) -> str:
 {DECADE_BRAND_SCRIPT}'''
 
 
-def build_navigation() -> str:
-    items = []
-    for href, label in NAV_ITEMS:
-        current = ' aria-current="page"' if href == "index.html" else ""
-        items.append(f'          <li><a href="{href}"{current}>{escape(label)}</a></li>')
-    return "\n".join(items)
+# <head> propio de la portada: metadatos Open Graph y estilos de sus componentes
+INDEX_HEAD = """  <meta property="og:title" content="Minibots">
+  <meta property="og:description" content="Minibots' Retrocomputing Museum">
+  <meta property="og:type" content="website">
+  <style>
+    .latest-entries { margin: 2.5rem 0; }
+    .latest-entry-card .latest-entry-image { display: block; }
+    .latest-entry-card h3 { margin-top: .2rem; }
+    .latest-entry-card .latest-entry-details { margin: .45rem 0 0; font-size: .92rem; opacity: .85; }
+    .latest-entry-type { display: inline-block; margin-top: .55rem; font-size: .8rem; font-weight: 600; opacity: .82; }
+    .year-chart { max-width: 900px; margin: 1.5rem auto 2rem; }
+    .year-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart-gridline { stroke: currentColor; stroke-width: 1; opacity: .16; }
+    .chart-axis-label, .chart-year, .chart-value { fill: currentColor; font: 13px "Open Sans", system-ui, sans-serif; }
+    .chart-value { font-weight: 700; }
+    .chart-line { fill: none; stroke: #1a73e8; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-point { fill: #1a73e8; stroke: Canvas; stroke-width: 2; }
+    .year-chart figcaption { margin-top: .4rem; text-align: center; font-size: .9rem; opacity: .75; }
+    .chart-empty, .latest-empty { opacity: .75; }
+    .decade-timeline { display: flex; margin: 1.75rem 0 0; padding: 0 0 .5rem; list-style: none; overflow-x: auto; }
+    .decade-item { position: relative; flex: 1 0 7.5rem; display: flex; flex-direction: column; align-items: center; padding: 0 .35rem; text-align: center; }
+    .decade-label { font-weight: 700; font-size: 1.15rem; line-height: 1.5rem; }
+    .decade-label a { color: var(--accent); }
+    /* Punto sobre el eje */
+    .decade-label::after { content: ""; display: block; position: relative; z-index: 1; width: 14px; height: 14px; margin: .6rem auto 0; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
+    /* Eje horizontal: cada década dibuja su tramo; los extremos empiezan y acaban en el punto */
+    .decade-item::before { content: ""; position: absolute; top: calc(2.1rem + 5px); left: 0; right: 0; height: 3px; background: var(--border-dashed); }
+    .decade-item:first-child::before { left: 50%; }
+    .decade-item:last-child::before { right: 50%; }
+    .decade-item:only-child::before { display: none; }
+    /* Etiqueta de marca, unida al punto */
+    .decade-brand { position: relative; margin-top: 1.1rem; padding: .35rem .75rem; background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 8px; font-size: .9rem; font-weight: 600; max-width: 100%; overflow-wrap: anywhere; }
+    .decade-brand::before { content: ""; position: absolute; bottom: calc(100% + 3px); left: 50%; width: 2px; height: .85rem; margin-left: -1px; background: var(--accent); opacity: .5; }
+    @media (max-width: 560px) {
+      .chart-axis-label, .chart-year, .chart-value { font-size: 15px; }
+    }
+  </style>"""
 
 
 def build_index(entries: list[dict[str, Any]]) -> tuple[str, Counter[int]]:
@@ -349,71 +372,7 @@ def build_index(entries: list[dict[str, Any]]) -> tuple[str, Counter[int]]:
     if not latest_html:
         latest_html = '      <p class="latest-empty">No entries are available yet.</p>'
 
-    # Se conserva la estructura y las clases principales del index.html facilitado.
-    page = f'''<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minibots</title>
-  <meta name="description" content="Minibots' Retrocomputing Museum">
-  <meta property="og:title" content="Minibots">
-  <meta property="og:description" content="Minibots' Retrocomputing Museum">
-  <meta property="og:type" content="website">
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .latest-entries {{ margin: 2.5rem 0; }}
-    .latest-entry-card .latest-entry-image {{ display: block; }}
-    .latest-entry-card h3 {{ margin-top: .2rem; }}
-    .latest-entry-card .latest-entry-details {{ margin: .45rem 0 0; font-size: .92rem; opacity: .85; }}
-    .latest-entry-type {{ display: inline-block; margin-top: .55rem; font-size: .8rem; font-weight: 600; opacity: .82; }}
-    .year-chart {{ max-width: 900px; margin: 1.5rem auto 2rem; }}
-    .year-chart-svg {{ display: block; width: 100%; height: auto; overflow: visible; }}
-    .chart-gridline {{ stroke: currentColor; stroke-width: 1; opacity: .16; }}
-    .chart-axis-label, .chart-year, .chart-value {{ fill: currentColor; font: 13px system-ui, sans-serif; }}
-    .chart-value {{ font-weight: 700; }}
-    .chart-line {{ fill: none; stroke: #1a73e8; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }}
-    .chart-point {{ fill: #1a73e8; stroke: Canvas; stroke-width: 2; }}
-    .year-chart figcaption {{ margin-top: .4rem; text-align: center; font-size: .9rem; opacity: .75; }}
-    .chart-empty, .latest-empty {{ opacity: .75; }}
-    .decade-timeline {{ display: flex; margin: 1.75rem 0 0; padding: 0 0 .5rem; list-style: none; overflow-x: auto; }}
-    .decade-item {{ position: relative; flex: 1 0 7.5rem; display: flex; flex-direction: column; align-items: center; padding: 0 .35rem; text-align: center; }}
-    .decade-label {{ font-weight: 700; font-size: 1.15rem; line-height: 1.5rem; }}
-    .decade-label a {{ color: var(--accent); }}
-    /* Punto sobre el eje */
-    .decade-label::after {{ content: ""; display: block; position: relative; z-index: 1; width: 14px; height: 14px; margin: .6rem auto 0; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }}
-    /* Eje horizontal: cada década dibuja su tramo; los extremos empiezan y acaban en el punto */
-    .decade-item::before {{ content: ""; position: absolute; top: calc(2.1rem + 5px); left: 0; right: 0; height: 3px; background: var(--border-dashed); }}
-    .decade-item:first-child::before {{ left: 50%; }}
-    .decade-item:last-child::before {{ right: 50%; }}
-    .decade-item:only-child::before {{ display: none; }}
-    /* Etiqueta de marca, unida al punto */
-    .decade-brand {{ position: relative; margin-top: 1.1rem; padding: .35rem .75rem; background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 8px; font-size: .9rem; font-weight: 600; max-width: 100%; overflow-wrap: anywhere; }}
-    .decade-brand::before {{ content: ""; position: absolute; bottom: calc(100% + 3px); left: 50%; width: 2px; height: .85rem; margin-left: -1px; background: var(--accent); opacity: .5; }}
-    @media (max-width: 560px) {{
-      .chart-axis-label, .chart-year, .chart-value {{ font-size: 15px; }}
-    }}
-  </style>
-</head>
-<body>
-  <header class="site">
-    <div class="bar">
-      <a class="brand" href="index.html">Minibots</a>
-      <nav aria-label="Main">
-        <ul>
-{build_navigation()}
-        </ul>
-      </nav>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark mode" hidden></button>
-    </div>
-  </header>
-
-  <main>
-    <p class="kicker">Retrocomputing Museum</p>
-    <h1>Minibots' Retrocomputing Museum</h1>
-    <p class="lead">An alternative project for preserving computer systems from past decades through the use of development boards: from Arduino to FPGA, including ESP32 and Teensy.</p>
-
+    body = f'''
     <section class="latest-entries" aria-labelledby="latest-entries-heading">
       <h2 id="latest-entries-heading">Latest entries</h2>
       <div class="cards latest-cards">
@@ -460,14 +419,21 @@ def build_index(entries: list[dict[str, Any]]) -> tuple[str, Counter[int]]:
       <p>Emulators available by year:</p>
       {chart_html}
     </section>
-  </main>
-
-  <footer class="site">
-    <a href="{BLOG_URL}">Minibots</a> is a blog dedicated to robotics, home automation, operating systems, and programming
-  </footer>
-</body>
-</html>
 '''
+    page = render_page(
+        current="index.html",
+        title="Minibots",
+        description="Minibots' Retrocomputing Museum",
+        heading="Minibots' Retrocomputing Museum",
+        lead=(
+            "An alternative project for preserving computer systems from past decades "
+            "through the use of development boards: from Arduino to FPGA, including "
+            "ESP32 and Teensy."
+        ),
+        body=body.strip("\n"),
+        extra_head=INDEX_HEAD,
+        components=False,
+    )
     return page, counts
 
 
