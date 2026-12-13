@@ -52,3 +52,69 @@ header.site .brand-logo {
   width: auto;
   flex: none;
 }
+
+
+/* ---------- Banner común (img/banner.webp y img/banner-m.webp) ----------
+   Tiene el mismo ancho que el contenido de la web (--max de style.css), sin marco.
+   Las imágenes están en escala de grises; aquí se tiñen con el color corporativo
+   de los títulos (--heading-color), que ya cambia entre tema claro y oscuro
+   (la mezcla es distinta en cada tema; ver más abajo).
+   La proporción es la de la propia imagen: escritorio 1600x252, móvil 800x228. */
+.site-banner {
+  max-width: var(--max);
+  margin: 1.25rem auto 0;
+  padding: 0 1rem;
+}
+/* Oscuro: el negro se queda negro y los claros toman el verde (multiply).
+   Claro: al revés, los negros toman el verde y los claros quedan casi blancos
+   (screen); así el banner no es un bloque negro sobre una página clara. */
+:root {
+  --banner-blend: multiply;
+  --banner-scrim: rgba(0, 0, 0, .75);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --banner-blend: screen; --banner-scrim: rgba(0, 40, 35, .55); }
+}
+:root[data-theme="light"] { --banner-blend: screen; --banner-scrim: rgba(0, 40, 35, .55); }
+
+.banner-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--heading-color);
+  isolation: isolate;
+}
+.banner-inner picture { display: block; }
+/* Velo oscuro inferior para que el rótulo se lea sobre la imagen */
+.banner-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--banner-scrim), transparent 65%);
+  pointer-events: none;
+}
+.banner-kicker {
+  position: absolute;
+  left: 1.25rem;
+  bottom: .9rem;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: clamp(.85rem, 1.8vw, 1.25rem);
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  line-height: 1.2;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+}
+.site-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 252;
+  object-fit: cover;
+  mix-blend-mode: var(--banner-blend);
+}
+@media (max-width: 700px) {
+  .site-banner img { aspect-ratio: 800 / 228; }
+}

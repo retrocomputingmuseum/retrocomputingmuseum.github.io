@@ -26,7 +26,7 @@ NAV = [
 
 
 def render_page(*, current, title, description, heading, lead="", body, script="",
-                extra_head="", components=True):
+                extra_head="", components=True, banner=True):
     """Devuelve una página HTML completa dentro del marco del sitio.
 
     current:  nombre de fichero de la página (para marcar el menú activo)
@@ -34,6 +34,7 @@ def render_page(*, current, title, description, heading, lead="", body, script="
     script:   JavaScript propio de la página (sin etiquetas <script>)
     extra_head:  HTML extra para el <head> (meta og:, <style> propio...), tal cual
     components:  False para no enlazar components.css (p. ej. en la portada)
+    banner:      True (por defecto) muestra el banner común; False o None lo oculta
     """
     nav_items = []
     for href, label in NAV:
@@ -44,6 +45,21 @@ def render_page(*, current, title, description, heading, lead="", body, script="
     lead_html = f'    <p class="lead">{html.escape(lead)}</p>\n' if lead else ""
     components_html = '  <link rel="stylesheet" href="components.css">\n' if components else ""
     extra_head_html = extra_head + "\n" if extra_head else ""
+    banner_html = ""
+    if banner:
+        banner_html = (
+            '  <div class="site-banner">\n'
+            '    <div class="banner-inner">\n'
+            '      <picture>\n'
+            '        <source media="(max-width: 700px)" srcset="img/banner-m.webp">\n'
+            '        <img src="img/banner.webp" alt="Vintage arcade cabinets, computers and consoles">\n'
+            '      </picture>\n'
+            '      <p class="banner-kicker">Retrocomputing Museum</p>\n'
+            '    </div>\n'
+            '  </div>\n'
+        )
+    # Con banner, el rótulo "Retrocomputing Museum" va sobre la imagen
+    kicker_html = "" if banner else '    <p class="kicker">Retrocomputing Museum</p>\n'
     script_html = f"\n  <script>\n{script}\n  </script>\n" if script else ""
 
     return f"""<!doctype html>
@@ -75,10 +91,9 @@ def render_page(*, current, title, description, heading, lead="", body, script="
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark mode" hidden></button>
     </div>
   </header>
-
+{banner_html}
   <main>
-    <p class="kicker">Retrocomputing Museum</p>
-    <h1>{html.escape(heading)}</h1>
+{kicker_html}    <h1>{html.escape(heading)}</h1>
 {lead_html}
 {body}
   </main>

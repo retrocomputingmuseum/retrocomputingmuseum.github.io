@@ -3749,6 +3749,25 @@
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/11/system4.png"
     },
     {
+        "id": 20889,
+        "title": "Emulador de Acorn System 5 con Lilygo TTgo VGA32",
+        "slug": "emulador-de-acorn-system-5-con-lilygo-ttgo-vga32",
+        "url": "https://minibots.wordpress.com/2026/12/12/emulador-de-acorn-system-5-con-lilygo-ttgo-vga32/",
+        "category": "Retroinformática",
+        "tags": [
+            "1983",
+            "Acorn",
+            "MOS 6502A",
+            "Motorola 6845"
+        ],
+        "manufacturer": "Acorn",
+        "model": "Acorn System 5",
+        "year": "1983",
+        "platform": null,
+        "thumbnail_id": 20936,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/11/s5.png"
+    },
+    {
         "id": 20943,
         "title": "Emulador de Silicon Graphics Indy con HamGeek MiSTer",
         "slug": "emulador-de-silicon-graphics-indy-con-hamgeek-mister",
@@ -3827,7 +3846,7 @@
         "model": "Flicky",
         "year": "1984",
         "platform": "HamGeek MiSTer",
-        "thumbnail_id": 21247,
-        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/flicky.jpg"
+        "thumbnail_id": 21255,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/flicky.jpg.png"
     }
 ]
