@@ -10,7 +10,13 @@ El campo "platform" lo rellena wordpress_export.py a partir de la etiqueta del
 post que coincide con un nombre de boards.txt.
 
 Uso:
-    python generar_platforms.py entradas.json [docs/platforms.html]
+    python generar_platforms.py entradas.json [docs/platforms.html] [boards.txt]
+
+Las plataformas de cada emulador salen de dos sitios, que se unen: el campo
+"platform" del JSON y las etiquetas ("tags") del post que coinciden con un
+nombre de boards.txt. Así, un emulador con dos placas aparece en las dos aunque
+"platform" solo recoja una. Si no se indica boards.txt se busca en la carpeta
+actual; si no existe, solo se usa el campo "platform".
 
 Si no se indica salida, se usa "docs/platforms.html". La página enlaza style.css y
 components.css con rutas relativas, así que debe quedar en docs/, junto a los recursos del sitio.
@@ -43,23 +49,41 @@ PAGE_INFO = {
 }
 
 
+# Nombres de boards.txt: clave en minúsculas -> nombre tal cual está en el fichero.
+BOARDS = {}
+
+
+def load_boards(path):
+    """Lee boards.txt (un nombre por línea) y rellena BOARDS. Devuelve cuántos hay."""
+    BOARDS.clear()
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        name = line.strip()
+        if name:
+            BOARDS[name.casefold()] = name
+    return len(BOARDS)
+
+
 def platforms_of(entry):
     """Plataformas del emulador, sin espacios sobrantes ni repetidas ([] si no hay).
 
-    Un emulador puede correr en más de una plataforma. El campo "platform" puede
-    ser un texto con un solo nombre, un texto con varios separados por coma,
-    punto y coma o barra vertical, o una lista de textos.
+    Un emulador puede correr en más de una plataforma. Se unen:
+      - el campo "platform": un texto con un nombre, un texto con varios separados
+        por coma, punto y coma o barra vertical, o una lista de textos;
+      - las etiquetas del post ("tags") que coinciden con un nombre de boards.txt.
     """
     raw = entry.get("platform")
     if raw is None:
-        return []
-    if isinstance(raw, (list, tuple, set)):
+        names = []
+    elif isinstance(raw, (list, tuple, set)):
         names = [str(x) for x in raw]
     else:
         names = str(raw).replace(";", ",").replace("|", ",").split(",")
+    names += [str(t) for t in (entry.get("tags") or []) if str(t).strip().casefold() in BOARDS]
+
     result = []
     for name in names:
         name = name.strip()
+        name = BOARDS.get(name.casefold(), name)   # nombre canónico si es una placa conocida
         if name and name not in result:
             result.append(name)
     return result
@@ -191,6 +215,12 @@ def main():
     input_path = Path(sys.argv[1])
     output_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("docs") / PAGE_INFO["filename"]
     output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    boards_path = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("boards.txt")
+    if boards_path.exists():
+        print(f"boards.txt: {load_boards(boards_path)} placas ({boards_path})")
+    else:
+        print(f"Aviso: no se encuentra {boards_path}; las plataformas se toman solo del campo 'platform'.")
 
     with input_path.open("r", encoding="utf-8") as f:
         data = json.load(f)
