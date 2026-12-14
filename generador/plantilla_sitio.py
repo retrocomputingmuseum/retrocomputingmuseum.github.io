@@ -72,7 +72,7 @@ def render_page(*, current, title, description, heading, lead="", body, script="
   <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Share+Tech&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Share+Tech&amp;family=Nunito:wght@800&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 {components_html}  <link rel="stylesheet" href="brand.css">
 {extra_head_html}</head>
@@ -81,7 +81,7 @@ def render_page(*, current, title, description, heading, lead="", body, script="
     <div class="bar">
       <a class="brand" href="{BLOG_URL}">
         <img src="img/minibots.png" alt="" class="brand-logo">
-        <span>Minibots</span>
+        <span class="brand-name">mini<span class="brand-bots">bots</span></span>
       </a>
       <nav aria-label="Main">
         <ul>

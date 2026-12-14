@@ -118,3 +118,20 @@ header.site .brand-logo {
 @media (max-width: 700px) {
   .site-banner img { aspect-ratio: 800 / 228; }
 }
+
+/* ---------- Nombre de marca: "minibots" en Nunito ----------
+   "mini" en blanco (oscuro) o negro (claro) y "bots" en el color de los títulos. */
+:root { --brand-mini: #fff; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --brand-mini: #000; }
+}
+:root[data-theme="light"] { --brand-mini: #000; }
+
+header.site .brand .brand-name {
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--brand-mini);
+}
+header.site .brand .brand-bots { color: var(--heading-color); }
