@@ -272,6 +272,13 @@ DECADE_BRAND_SCRIPT = """      <script>
       </script>"""
 
 
+# Categorías que se muestran en la portada y en timeline.html (las mismas que
+# CATEGORY_MAP de generar_timeline.py). Las demás (por ejemplo "Retro") solo
+# aparecen en Platforms: se excluyen de las últimas entradas, del gráfico anual
+# y de la tira de décadas.
+TIMELINE_CATEGORIES = {"Retroinformática", "Arcades", "Videojuegos"}
+
+
 def build_decade_timeline(entries: list[dict[str, Any]]) -> str:
     """Genera la línea de tiempo horizontal por décadas.
 
@@ -279,10 +286,13 @@ def build_decade_timeline(entries: list[dict[str, Any]]) -> str:
     De cada década se muestra una sola marca, que cambia en cada visita: un
     script elige al azar entre las de esa década, sin repetir la anterior. Sin
     JavaScript se ve la que tiene más fichas. Se excluyen las
-    entradas sin fabricante o sin año, igual que en generar_timeline.py.
+    entradas sin fabricante, sin año o con una categoría que no se pinta en la
+    línea de tiempo (por ejemplo "Retro"), igual que en generar_timeline.py.
     """
     by_decade: defaultdict[int, Counter[str]] = defaultdict(Counter)
     for entry in entries:
+        if str(entry.get("category") or "").strip() not in TIMELINE_CATEGORIES:
+            continue
         manufacturer = str(entry.get("manufacturer") or "").strip()
         if not manufacturer or manufacturer.lower() == "null":
             continue
@@ -463,7 +473,14 @@ def main() -> int:
 
     try:
         with input_path.open("r", encoding="utf-8") as source:
-            entries = find_entries(json.load(source))
+            all_entries = find_entries(json.load(source))
+        entries = [
+            e for e in all_entries
+            if str(e.get("category") or "").strip() in TIMELINE_CATEGORIES
+        ]
+        omitted = Counter(
+            str(e.get("category")) for e in all_entries if e not in entries
+        )
         page, counts = build_index(entries)
         output_dir.mkdir(parents=True, exist_ok=True)
         output_path = output_dir / "index.html"
@@ -474,6 +491,9 @@ def main() -> int:
 
     print(f"Generado: {output_path.resolve()}")
     print(f"Entradas procesadas: {len(entries)}")
+    if omitted:
+        detail = ", ".join(f"{cat} ({n})" for cat, n in omitted.most_common())
+        print(f"Excluidas de la portada por categoría: {detail}")
     print("Últimas entradas:")
     for _, entry in sorted(enumerate(entries), key=entry_sort_key, reverse=True)[:3]:
         category = str(entry.get("category") or "").strip()

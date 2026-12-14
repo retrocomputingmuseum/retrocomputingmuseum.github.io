@@ -55,8 +55,8 @@ CATEGORY_MAP = {
     "Videojuegos":       ("consola",    "Video Game Console"),
 }
 
-# Si aparece una categoría no contemplada, se usa esta por defecto
-DEFAULT_CATEGORY = ("xxx", "Xxx")
+# Las entradas con una categoría que no está en CATEGORY_MAP (por ejemplo "Retro")
+# no se pintan en la línea de tiempo.
 
 # Orden en que se agrupan las categorías dentro de cada año
 CATEGORY_ORDER = ["ordenador", "consola", "arcade"]
@@ -141,7 +141,12 @@ def build_group_card_html(css_class, badge_label, entradas):
 def build_timeline_html(entries):
     # Agrupar por año
     by_year = defaultdict(list)
+    omitidas = Counter()
     for entry in entries:
+        if entry.get("category", "") not in CATEGORY_MAP:
+            omitidas[str(entry.get("category"))] += 1
+            continue  # categoría no contemplada: fuera de la línea de tiempo
+
         manufacturer = entry.get("manufacturer")
         if manufacturer is None or str(manufacturer).strip().lower() == "null":
             continue  # se excluyen las entradas sin fabricante
@@ -154,6 +159,10 @@ def build_timeline_html(entries):
         except ValueError:
             continue
         by_year[year].append(entry)
+
+    if omitidas:
+        detalle = ", ".join(f"{cat} ({n})" for cat, n in omitidas.most_common())
+        print(f"Omitidas de la línea de tiempo por categoría no contemplada: {detalle}")
 
     years_sorted = sorted(by_year.keys())
     decades_presentes = sorted({(y // 10) * 10 for y in years_sorted})
@@ -184,7 +193,7 @@ def build_timeline_html(entries):
         # Agrupar las entradas del año por categoría (clase CSS)
         por_categoria = defaultdict(list)
         for entry in by_year[year]:
-            css_class, badge_label = CATEGORY_MAP.get(entry.get("category", ""), DEFAULT_CATEGORY)
+            css_class, badge_label = CATEGORY_MAP[entry.get("category", "")]
             por_categoria[(css_class, badge_label)].append(entry)
 
         # Ordenar los grupos según CATEGORY_ORDER (categorías no listadas van al final)
