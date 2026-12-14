@@ -31,7 +31,7 @@ from pathlib import Path
 from collections import defaultdict
 
 from plantilla_sitio import render_page
-from generar_fichas import build_card_html, find_entries
+from generar_fichas import build_card_html, build_stats_html, find_entries
 
 # Datos de la página (editar aquí el texto introductorio y el color)
 PAGE_INFO = {
@@ -43,9 +43,26 @@ PAGE_INFO = {
 }
 
 
-def platform_of(entry):
-    """Nombre de la plataforma sin espacios sobrantes ('' si no hay)."""
-    return str(entry.get("platform") or "").strip()
+def platforms_of(entry):
+    """Plataformas del emulador, sin espacios sobrantes ni repetidas ([] si no hay).
+
+    Un emulador puede correr en más de una plataforma. El campo "platform" puede
+    ser un texto con un solo nombre, un texto con varios separados por coma,
+    punto y coma o barra vertical, o una lista de textos.
+    """
+    raw = entry.get("platform")
+    if raw is None:
+        return []
+    if isinstance(raw, (list, tuple, set)):
+        names = [str(x) for x in raw]
+    else:
+        names = str(raw).replace(";", ",").replace("|", ",").split(",")
+    result = []
+    for name in names:
+        name = name.strip()
+        if name and name not in result:
+            result.append(name)
+    return result
 
 
 def year_of(entry):
@@ -77,11 +94,11 @@ def describe_entry(entry):
 
 
 def build_page_body(entries):
-    # Agrupar por plataforma
+    # Agrupar por plataforma. Un emulador con varias plataformas aparece en
+    # cada una de ellas (la ficha se repite), pero cuenta una sola vez en el total.
     by_platform = defaultdict(list)
     for entry in entries:
-        platform = platform_of(entry)
-        if platform:
+        for platform in platforms_of(entry):
             by_platform[platform].append(entry)
 
     platforms_sorted = sorted(by_platform.keys(), key=lambda s: s.lower())
@@ -114,6 +131,12 @@ def build_page_body(entries):
     return body_html, buttons_html, len(platforms_sorted)
 
 
+def count_emulators(entries):
+    """Emuladores distintos con al menos una plataforma (cada uno cuenta 1,
+    aunque esté en varias plataformas y su ficha se repita en cada una)."""
+    return sum(1 for e in entries if platforms_of(e))
+
+
 PLATFORMS_JS = """  function setPlatform(button) {
     document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
     button.classList.add('active');
@@ -130,7 +153,7 @@ PLATFORMS_JS = """  function setPlatform(button) {
   }"""
 
 
-def build_page(body_html, buttons_html, n_platforms):
+def build_page(body_html, buttons_html, n_platforms, n_emulators=0):
     if n_platforms == 0:
         body = """    <p class="placeholder">No platform data yet.</p>"""
         script = ""
@@ -144,6 +167,8 @@ def build_page(body_html, buttons_html, n_platforms):
       </div>
 
 {body_html}
+
+{build_stats_html([("Total emulators", n_emulators), ("Platforms", n_platforms)])}
     </div>"""
         script = PLATFORMS_JS
 
@@ -171,7 +196,7 @@ def main():
         data = json.load(f)
 
     entries = find_entries(data)
-    con_plataforma = [e for e in entries if platform_of(e)]
+    con_plataforma = [e for e in entries if platforms_of(e)]
 
     if entries and not any("platform" in e for e in entries):
         print("Aviso: ninguna entrada tiene el campo 'platform'. "
@@ -180,12 +205,12 @@ def main():
     body_html, buttons_html, n_platforms = build_page_body(con_plataforma)
 
     output_path.write_text(
-        build_page(body_html, buttons_html, n_platforms),
+        build_page(body_html, buttons_html, n_platforms, count_emulators(con_plataforma)),
         encoding="utf-8",
     )
-    sin_plataforma = [e for e in entries if not platform_of(e)]
+    sin_plataforma = [e for e in entries if not platforms_of(e)]
 
-    print(f"Generado: {output_path}  ({len(con_plataforma)} fichas en {n_platforms} plataformas; "
+    print(f"Generado: {output_path}  ({count_emulators(con_plataforma)} emuladores en {n_platforms} plataformas; "
           f"{len(sin_plataforma)} entradas sin plataforma)")
 
     # Listado de las entradas sin plataforma (solo si el JSON ya trae el campo;

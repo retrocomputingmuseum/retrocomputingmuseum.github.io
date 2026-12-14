@@ -199,6 +199,11 @@
 .ficha-title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin: 0 0 2px 0; line-height: 1.2; }
 .ficha-year { font-size: 0.75rem; color: var(--muted); }
 
+/* ---------- Sección "Stats" (al final de las páginas de fichas) ---------- */
+.stats { max-width: 900px; margin: 2.5rem auto 0; }
+.stats h2 { margin-top: 0; }
+.stats p { margin: 0.15rem 0; font-size: 1.05rem; }
+
 /* Pantallas estrechas: una sola columna con la línea a la izquierda
    (primero ordenadores y después consolas/arcades) */
 @media (max-width: 700px) {

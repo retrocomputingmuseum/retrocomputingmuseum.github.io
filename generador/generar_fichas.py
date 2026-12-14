@@ -44,6 +44,7 @@ PAGES = {
     "ordenador": {
         "filename": "computers.html",
         "page_title": "Computers",
+        "stat_label": "computers",
         "accent": "var(--c-ordenador)",
         "lead": ("They are part of the history of computing. Some were pioneers; others followed "
                  "in their footsteps. During the 1970s and 1980s, they left their mark on more than "
@@ -52,6 +53,7 @@ PAGES = {
     "consola": {
         "filename": "video-game-consoles.html",
         "page_title": "Video Game Consoles",
+        "stat_label": "consoles",
         "accent": "var(--c-consola)",
         "lead": ("Since the dawn of home computing, video game consoles have served as a showcase for "
                  "the graphical capabilities of computers. Many of the video game consoles of the 1970s "
@@ -60,6 +62,7 @@ PAGES = {
     "arcade": {
         "filename": "arcades.html",
         "page_title": "Arcades",
+        "stat_label": "arcades",
         "accent": "var(--c-arcade)",
         "accent_text": "var(--c-arcade-text)",   # el verde claro lleva texto oscuro
         "lead": ("From a technical perspective, the most interesting aspect of classic arcades is their "
@@ -157,7 +160,18 @@ def build_page_body(entries_categoria):
         )
     manufacturer_buttons_html = "\n          ".join(manufacturer_buttons)
 
-    return body_html, manufacturer_buttons_html
+    return body_html, manufacturer_buttons_html, len(fabricantes_ordenados)
+
+
+def build_stats_html(rows):
+    """Sección "Stats" al final de la página. rows: lista de (etiqueta, valor)."""
+    lines = "\n".join(
+        f"      <p>{html.escape(label)}: <strong>{value}</strong></p>" for label, value in rows
+    )
+    return f"""      <section class="stats">
+        <h2>Stats</h2>
+{lines}
+      </section>"""
 
 
 FICHAS_JS = """  function setManufacturer(button) {
@@ -177,7 +191,7 @@ FICHAS_JS = """  function setManufacturer(button) {
   }"""
 
 
-def build_page(page_info, body_html, manufacturer_buttons_html):
+def build_page(page_info, body_html, manufacturer_buttons_html, stats_html=""):
     accent_style = f"--page-accent: {page_info['accent']}"
     if page_info.get("accent_text"):
         accent_style += f"; --page-accent-text: {page_info['accent_text']}"
@@ -191,6 +205,8 @@ def build_page(page_info, body_html, manufacturer_buttons_html):
       </div>
 
 {body_html}
+
+{stats_html}
     </div>"""
 
     return render_page(
@@ -226,10 +242,14 @@ def main():
 
     for css_class, page_info in PAGES.items():
         entradas_categoria = [e for e in entries if get_css_class(e) == css_class]
-        body_html, manufacturer_buttons_html = build_page_body(entradas_categoria)
+        body_html, manufacturer_buttons_html, n_manufacturers = build_page_body(entradas_categoria)
+        stats_html = build_stats_html([
+            (f"Total {page_info['stat_label']}", len(entradas_categoria)),
+            ("Manufacturers", n_manufacturers),
+        ])
 
         out_path = output_dir / page_info["filename"]
-        out_path.write_text(build_page(page_info, body_html, manufacturer_buttons_html), encoding="utf-8")
+        out_path.write_text(build_page(page_info, body_html, manufacturer_buttons_html, stats_html), encoding="utf-8")
         print(f"Generado: {out_path}  ({len(entradas_categoria)} fichas)")
 
 
