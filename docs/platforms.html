@@ -8,7 +8,7 @@
   <script src="theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Share+Tech&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Share+Tech&amp;family=Nunito:wght@800&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="brand.css">
@@ -18,7 +18,7 @@
     <div class="bar">
       <a class="brand" href="https://minibots.wordpress.com">
         <img src="img/minibots.png" alt="" class="brand-logo">
-        <span>Minibots</span>
+        <span class="brand-name">mini<span class="brand-bots">bots</span></span>
       </a>
       <nav aria-label="Main">
         <ul>
@@ -57,6 +57,7 @@
           <button class="filter-btn" data-value="Arduino Mega 2560" onclick="setPlatform(this)">Arduino Mega 2560</button>
           <button class="filter-btn" data-value="Arduino UNO R3" onclick="setPlatform(this)">Arduino UNO R3</button>
           <button class="filter-btn" data-value="DOIT ESP12F DEVKIT V3" onclick="setPlatform(this)">DOIT ESP12F DEVKIT V3</button>
+          <button class="filter-btn" data-value="DOIT ESP32 DevKit V1" onclick="setPlatform(this)">DOIT ESP32 DevKit V1</button>
           <button class="filter-btn" data-value="HamGeek MiSTer" onclick="setPlatform(this)">HamGeek MiSTer</button>
           <button class="filter-btn" data-value="Lilygo TTgo VGA32" onclick="setPlatform(this)">Lilygo TTgo VGA32</button>
           <button class="filter-btn" data-value="M5Stack Cardputer" onclick="setPlatform(this)">M5Stack Cardputer</button>
@@ -245,6 +246,84 @@
           <div class="ficha-info">
             <div class="ficha-title">Apple I</div>
             <div class="ficha-year"></div>
+          </div>
+        </a>
+        </div>
+      </div>
+
+      <div class="platform-block" data-platform-block="DOIT ESP32 DevKit V1">
+        <div class="platform-label">DOIT ESP32 DevKit V1</div>
+        <div class="fichas-grid">
+        <a class="ficha" data-manufacturer="Apple" href="https://minibots.wordpress.com/2025/09/28/emulador-de-apple-i-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/09/captura-de-pantalla-de-2025-09-28-16-26-45.png" alt="Apple I" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Apple I</div>
+            <div class="ficha-year">1976</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="NEC" href="https://minibots.wordpress.com/2026/10/31/emulador-de-nec-tk-80-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/tk80.png" alt="NEC TK-80" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NEC TK-80</div>
+            <div class="ficha-year">1976</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Sinclair" href="https://minibots.wordpress.com/2026/10/14/emulador-de-science-of-cambridge-mk14-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/mk14.png" alt="Science of Cambridge MK14" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Science of Cambridge MK14</div>
+            <div class="ficha-year">1977</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Ohio Scientific" href="https://minibots.wordpress.com/2025/10/02/emulador-de-osi-superboard-ii-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/10/osi-600.jpg" alt="OSI Superboard II" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">OSI Superboard II</div>
+            <div class="ficha-year">1978</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/09/14/emulador-de-acorn-system-1-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/09/s1.png" alt="Acorn System 1" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Acorn System 1</div>
+            <div class="ficha-year">1979</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Compukit" href="https://minibots.wordpress.com/2025/09/29/emulador-de-compukit-uk101-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2025/09/compu.jpg" alt="Compukit UK101" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Compukit UK101</div>
+            <div class="ficha-year">1979</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Elektor" href="https://minibots.wordpress.com/2026/08/31/emulador-de-elektor-junior-computer-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/08/elektor_juniorcomputer.png" alt="Elektor Junior Computer" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Elektor Junior Computer</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="NEC" href="https://minibots.wordpress.com/2026/11/14/emulador-de-nec-tk-85-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/board.png" alt="NEC TK-85" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">NEC TK-85</div>
+            <div class="ficha-year">1980</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Gihyo" href="https://minibots.wordpress.com/2026/11/03/emulador-de-gihyo-babbage-2nd-con-esp32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/10/b2.png" alt="Gihyo Babbage-2nd" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Gihyo Babbage-2nd</div>
+            <div class="ficha-year">1986</div>
           </div>
         </a>
         </div>
@@ -780,7 +859,7 @@
           </div>
         </a>
         <a class="ficha" data-manufacturer="NEC" href="https://minibots.wordpress.com/2024/06/05/emulador-de-nec-pc-8001-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
-          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/06/61118112623224043ff4jn8n.jpg" alt="NEC PC-8001" loading="lazy"
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2024/06/pc8001.png" alt="NEC PC-8001" loading="lazy"
                onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
           <div class="ficha-info">
             <div class="ficha-title">NEC PC-8001</div>
@@ -904,6 +983,14 @@
                onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
           <div class="ficha-info">
             <div class="ficha-title">Acorn Electron</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/12/12/emulador-de-acorn-system-5-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/s5.png" alt="Acorn System 5" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Acorn System 5</div>
             <div class="ficha-year">1983</div>
           </div>
         </a>
@@ -1363,6 +1450,14 @@
             <div class="ficha-year">1981</div>
           </div>
         </a>
+        <a class="ficha" data-manufacturer="Acorn" href="https://minibots.wordpress.com/2026/12/12/emulador-de-acorn-system-5-con-lilygo-ttgo-vga32/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/s5.png" alt="Acorn System 5" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Acorn System 5</div>
+            <div class="ficha-year">1983</div>
+          </div>
+        </a>
         <a class="ficha" data-manufacturer="Panasonic" href="https://minibots.wordpress.com/2026/07/16/emulador-de-national-cf-2000-con-olimex-esp32-sbc-fabgl/" target="_blank" rel="noopener">
           <img src="https://minibots.wordpress.com/wp-content/uploads/2026/07/cf2000g.png" alt="National CF-2000" loading="lazy"
                onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
@@ -1719,8 +1814,22 @@
             <div class="ficha-year">1977</div>
           </div>
         </a>
+        <a class="ficha" data-manufacturer="Tesla" href="https://minibots.wordpress.com/2026/12/15/emulador-de-tesla-pmi-80-con-esp8266/" target="_blank" rel="noopener">
+          <img src="https://minibots.wordpress.com/wp-content/uploads/2026/11/pmi-80_201802_03.png" alt="Tesla PMI-80" loading="lazy"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjODg4IiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=';">
+          <div class="ficha-info">
+            <div class="ficha-title">Tesla PMI-80</div>
+            <div class="ficha-year">1982</div>
+          </div>
+        </a>
         </div>
       </div>
+
+      <section class="stats">
+        <h2>Stats</h2>
+      <p>Total emulators: <strong>192</strong></p>
+      <p>Platforms: <strong>22</strong></p>
+      </section>
     </div>
   </main>
 

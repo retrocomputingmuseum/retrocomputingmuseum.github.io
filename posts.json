@@ -251,8 +251,8 @@
         "model": "NEC PC-8001",
         "year": "1979",
         "platform": "Lilygo TTgo VGA32",
-        "thumbnail_id": 8140,
-        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2024/06/61118112623224043ff4jn8n.jpg"
+        "thumbnail_id": 21319,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2024/06/pc8001.png"
     },
     {
         "id": 8262,
@@ -3757,15 +3757,36 @@
         "tags": [
             "1983",
             "Acorn",
+            "Lilygo TTgo VGA32",
             "MOS 6502A",
-            "Motorola 6845"
+            "Motorola 6845",
+            "Olimex ESP32-SBC-FabGL"
         ],
         "manufacturer": "Acorn",
         "model": "Acorn System 5",
         "year": "1983",
-        "platform": null,
+        "platform": "Olimex ESP32-SBC-FabGL",
         "thumbnail_id": 20936,
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/11/s5.png"
+    },
+    {
+        "id": 20896,
+        "title": "Emulador de Tesla PMI-80 con ESP8266",
+        "slug": "emulador-de-tesla-pmi-80-con-esp8266",
+        "url": "https://minibots.wordpress.com/2026/12/15/emulador-de-tesla-pmi-80-con-esp8266/",
+        "category": "Retroinformática",
+        "tags": [
+            "1982",
+            "Tesla",
+            "Tesla MHB8080A",
+            "Wemos D1 mini"
+        ],
+        "manufacturer": "Tesla",
+        "model": "Tesla PMI-80",
+        "year": "1982",
+        "platform": "Wemos D1 mini",
+        "thumbnail_id": 20898,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/11/pmi-80_201802_03.png"
     },
     {
         "id": 20943,
