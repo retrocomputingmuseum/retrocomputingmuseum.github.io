@@ -272,10 +272,10 @@ DECADE_BRAND_SCRIPT = """      <script>
       </script>"""
 
 
-# Categorías que se muestran en la portada y en timeline.html (las mismas que
-# CATEGORY_MAP de generar_timeline.py). Las demás (por ejemplo "Retro") solo
-# aparecen en Platforms: se excluyen de las últimas entradas, del gráfico anual
-# y de la tira de décadas.
+# Categorías que se muestran en timeline.html (las mismas que CATEGORY_MAP de
+# generar_timeline.py). Las demás (por ejemplo "Retro") solo aparecen en
+# Platforms: se excluyen de las últimas entradas y de la tira de décadas de la
+# portada. El gráfico de acumulados, en cambio, cuenta TODOS los emuladores.
 TIMELINE_CATEGORIES = {"Retroinformática", "Arcades", "Videojuegos"}
 
 
@@ -364,12 +364,20 @@ INDEX_HEAD = """  <meta property="og:title" content="Minibots">
   </style>"""
 
 
+def is_visible(entry: dict[str, Any]) -> bool:
+    """True si la entrada se muestra en las últimas entradas y en la tira de décadas."""
+    return str(entry.get("category") or "").strip() in TIMELINE_CATEGORIES
+
+
 def build_index(entries: list[dict[str, Any]]) -> tuple[str, Counter[int]]:
-    ordered = sorted(enumerate(entries), key=entry_sort_key, reverse=True)
+    """entries: todas las entradas del JSON. Las no visibles (p. ej. "Retro") solo
+    cuentan en el gráfico de acumulados."""
+    visible = [entry for entry in entries if is_visible(entry)]
+    ordered = sorted(enumerate(visible), key=entry_sort_key, reverse=True)
     latest_entries = [entry for _, entry in ordered[:3]]
     latest_html = "\n".join(make_latest_card(entry) for entry in latest_entries)
-    chart_html, counts = build_year_chart(entries)
-    decade_timeline_html = build_decade_timeline(entries)
+    chart_html, counts = build_year_chart(entries)          # todos los emuladores
+    decade_timeline_html = build_decade_timeline(visible)
     if not decade_timeline_html:
         # Sin datos para la línea temporal se mantiene el botón, para no dejar la sección vacía.
         print(
@@ -473,14 +481,8 @@ def main() -> int:
 
     try:
         with input_path.open("r", encoding="utf-8") as source:
-            all_entries = find_entries(json.load(source))
-        entries = [
-            e for e in all_entries
-            if str(e.get("category") or "").strip() in TIMELINE_CATEGORIES
-        ]
-        omitted = Counter(
-            str(e.get("category")) for e in all_entries if e not in entries
-        )
+            entries = find_entries(json.load(source))
+        omitted = Counter(str(e.get("category")) for e in entries if not is_visible(e))
         page, counts = build_index(entries)
         output_dir.mkdir(parents=True, exist_ok=True)
         output_path = output_dir / "index.html"
@@ -493,9 +495,10 @@ def main() -> int:
     print(f"Entradas procesadas: {len(entries)}")
     if omitted:
         detail = ", ".join(f"{cat} ({n})" for cat, n in omitted.most_common())
-        print(f"Excluidas de la portada por categoría: {detail}")
+        print(f"Fuera de las últimas entradas y de la tira de décadas: {detail} (sí cuentan en el gráfico)")
     print("Últimas entradas:")
-    for _, entry in sorted(enumerate(entries), key=entry_sort_key, reverse=True)[:3]:
+    visible_entries = [e for e in entries if is_visible(e)]
+    for _, entry in sorted(enumerate(visible_entries), key=entry_sort_key, reverse=True)[:3]:
         category = str(entry.get("category") or "").strip()
         card_type = CATEGORY_LABELS.get(category, category)
         print(f"  - {entry.get('model') or entry.get('title') or 'Untitled'} ({card_type or 'Unclassified'})")
