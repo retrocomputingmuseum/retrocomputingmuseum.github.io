@@ -3869,5 +3869,24 @@
         "platform": "HamGeek MiSTer",
         "thumbnail_id": 21255,
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/flicky.jpg.png"
+    },
+    {
+        "id": 21322,
+        "title": "Emulador de IBM RS/6000 43P con HamGeek MiSTer",
+        "slug": "emulador-de-ibm-rs-6000-43p-con-hamgeek-mister",
+        "url": "https://minibots.wordpress.com/2026/12/18/emulador-de-ibm-rs-6000-43p-con-hamgeek-mister/",
+        "category": "Retroinformática",
+        "tags": [
+            "1995",
+            "HamGeek MiSTer",
+            "IBM",
+            "IBM PowerPC 604"
+        ],
+        "manufacturer": "IBM",
+        "model": "IBM RS/6000 43P",
+        "year": "1995",
+        "platform": "HamGeek MiSTer",
+        "thumbnail_id": 21324,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/ibm1.png"
     }
 ]
