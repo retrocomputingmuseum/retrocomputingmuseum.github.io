@@ -3808,6 +3808,25 @@
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/11/silicon_graphics_indy.png"
     },
     {
+        "id": 20988,
+        "title": "Emulador de Multitech Micro-Professor I con ESP8266",
+        "slug": "emulador-de-multitech-micro-professor-i-con-esp8266",
+        "url": "https://minibots.wordpress.com/2026/12/26/emulador-de-multitech-micro-professor-i-con-esp8266/",
+        "category": "Retroinformática",
+        "tags": [
+            "1981",
+            "Multitech",
+            "Wemos D1 mini",
+            "Zilog Z80"
+        ],
+        "manufacturer": "Multitech",
+        "model": "Multitech Micro-Professor I",
+        "year": "1981",
+        "platform": "Wemos D1 mini",
+        "thumbnail_id": 20989,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/11/mpfi.png"
+    },
+    {
         "id": 21028,
         "title": "Emulador de Umtech VideoBrain Family con Lilygo TTgo VGA32",
         "slug": "emulador-de-umtech-videobrain-family-con-lilygo-ttgo-vga32",
