@@ -3890,6 +3890,26 @@
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/flicky.jpg.png"
     },
     {
+        "id": 21317,
+        "title": "Emulador de NEC PC-8001BE con Lilygo TTgo VGA32",
+        "slug": "emulador-de-nec-pc-8001be-con-lilygo-ttgo-vga32",
+        "url": "https://minibots.wordpress.com/2026/12/30/emulador-de-nec-pc-8001be-con-lilygo-ttgo-vga32/",
+        "category": "Retroinformática",
+        "tags": [
+            "1981",
+            "Lilygo TTgo VGA32",
+            "NEC",
+            "NEC D780C-1",
+            "Olimex ESP32-SBC-FabGL"
+        ],
+        "manufacturer": "NEC",
+        "model": "NEC PC-8001BE",
+        "year": "1981",
+        "platform": "Olimex ESP32-SBC-FabGL",
+        "thumbnail_id": 8140,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2024/06/61118112623224043ff4jn8n.jpg"
+    },
+    {
         "id": 21322,
         "title": "Emulador de IBM RS/6000 43P con HamGeek MiSTer",
         "slug": "emulador-de-ibm-rs-6000-43p-con-hamgeek-mister",
