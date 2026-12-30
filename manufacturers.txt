@@ -119,6 +119,7 @@ Terminal
 Tesla
 Texas Instruments
 Thomson
+Tiger Electronics
 Toaplan
 Tomy
 Transistor Gijutsu
