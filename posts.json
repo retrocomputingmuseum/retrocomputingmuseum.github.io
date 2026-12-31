@@ -3927,5 +3927,24 @@
         "platform": "HamGeek MiSTer",
         "thumbnail_id": 21324,
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/ibm1.png"
+    },
+    {
+        "id": 21531,
+        "title": "Emulador de Tiger Electronics Game.com con HamGeek MiSTer",
+        "slug": "emulador-de-tiger-electronics-game-com-con-hamgeek-mister",
+        "url": "https://minibots.wordpress.com/2026/12/31/emulador-de-tiger-electronics-game-com-con-hamgeek-mister/",
+        "category": "Videojuegos",
+        "tags": [
+            "1997",
+            "HamGeek MiSTer",
+            "Sharp SM8521",
+            "Tiger Electronics"
+        ],
+        "manufacturer": "Tiger Electronics",
+        "model": "Tiger Electronics Game.com",
+        "year": "1997",
+        "platform": "HamGeek MiSTer",
+        "thumbnail_id": 21532,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/tiger-electronics.png"
     }
 ]
