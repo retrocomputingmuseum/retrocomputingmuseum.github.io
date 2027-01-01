@@ -3906,8 +3906,8 @@
         "model": "NEC PC-8001BE",
         "year": "1981",
         "platform": "Olimex ESP32-SBC-FabGL",
-        "thumbnail_id": 8140,
-        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2024/06/61118112623224043ff4jn8n.jpg"
+        "thumbnail_id": 21566,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/61118112623224043ff4jn8n.png"
     },
     {
         "id": 21322,
@@ -3927,6 +3927,26 @@
         "platform": "HamGeek MiSTer",
         "thumbnail_id": 21324,
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/ibm1.png"
+    },
+    {
+        "id": 21523,
+        "title": "Emulador de Coleco Telstar con Lilygo TTgo VGA32",
+        "slug": "emulador-de-coleco-telstar-con-lilygo-ttgo-vga32",
+        "url": "https://minibots.wordpress.com/2027/01/01/emulador-de-coleco-telstar-con-lilygo-ttgo-vga32/",
+        "category": "Videojuegos",
+        "tags": [
+            "1976",
+            "Coleco",
+            "GI AY-3-8500",
+            "Lilygo TTgo VGA32",
+            "Olimex ESP32-SBC-FabGL"
+        ],
+        "manufacturer": "Coleco",
+        "model": "Coleco Telstar",
+        "year": "1976",
+        "platform": "Olimex ESP32-SBC-FabGL",
+        "thumbnail_id": 21524,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/coleco-telstar-retro-gaming-front-main-md-2720064678.png"
     },
     {
         "id": 21531,
