@@ -3147,8 +3147,8 @@
         "model": "Funtech Super A'Can",
         "year": "1995",
         "platform": "HamGeek MiSTer",
-        "thumbnail_id": 19600,
-        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/09/super-acan-console-set-h.jpg"
+        "thumbnail_id": 21582,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/09/super-acan-console-set-h.png"
     },
     {
         "id": 19610,
@@ -3927,6 +3927,25 @@
         "platform": "HamGeek MiSTer",
         "thumbnail_id": 21324,
         "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/ibm1.png"
+    },
+    {
+        "id": 21473,
+        "title": "Emulador de Apple Macintosh LC III con Waveshare ESP32-P4-WIFI6-DEV-KIT",
+        "slug": "emulador-de-apple-macintosh-lc-iii-con-waveshare-esp32-p4-wifi6-dev-kit",
+        "url": "https://minibots.wordpress.com/2027/01/02/emulador-de-apple-macintosh-lc-iii-con-waveshare-esp32-p4-wifi6-dev-kit/",
+        "category": "Retroinformática",
+        "tags": [
+            "1993",
+            "Apple",
+            "Motorola 68030",
+            "Waveshare ESP32-P4-WIFI6-DEV-KIT"
+        ],
+        "manufacturer": "Apple",
+        "model": "Apple Macintosh LC III",
+        "year": "1993",
+        "platform": "Waveshare ESP32-P4-WIFI6-DEV-KIT",
+        "thumbnail_id": 21476,
+        "thumbnail_url": "https://minibots.wordpress.com/wp-content/uploads/2026/12/apple-macintosh-lc-iii.png"
     },
     {
         "id": 21523,
