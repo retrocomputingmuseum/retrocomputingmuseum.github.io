@@ -16,6 +16,7 @@ Olimex RP2350pc
 PicoNES
 PJRC Teensy 4.1
 Raspberry Pi Pico 2
+Waveshare ESP32-P4-WIFI6-DEV-KIT
 Waveshare RP2040-PiZero
 Waveshare RP2350-PiZero
 WeAct Studio ESP32-S3-MINI
